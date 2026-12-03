@@ -1412,4 +1412,149 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get youLabel => 'Anda';
+
+  @override
+  String get aiReviewTitle => 'Tinjauan foto AI';
+
+  @override
+  String get aiNeedsReview => 'Perlu ditinjau';
+
+  @override
+  String get aiAllChecks => 'Semua cek';
+
+  @override
+  String get aiNothingToReview =>
+      'Tidak ada yang perlu ditinjau. AI tidak menemukan masalah di foto terbaru.';
+
+  @override
+  String get aiNoChecksYet => 'Belum ada cek foto AI.';
+
+  @override
+  String get aiVerdictClean => 'Terlihat bersih';
+
+  @override
+  String get aiVerdictNotClean => 'Ada masalah';
+
+  @override
+  String get aiVerdictUnsure => 'AI ragu';
+
+  @override
+  String get aiVerdictFailed => 'Tidak dicek';
+
+  @override
+  String aiConfidence(String pct) {
+    return 'Yakin $pct';
+  }
+
+  @override
+  String get aiReviewedClean => 'Ditinjau: bersih';
+
+  @override
+  String get aiReviewedNotClean => 'Ditinjau: tidak bersih';
+
+  @override
+  String get aiRestock => 'Isi ulang';
+
+  @override
+  String aiRestockItems(String items) {
+    return 'Isi ulang: $items';
+  }
+
+  @override
+  String get aiShadowNote =>
+      'Mode uji coba: staf tidak melihat ini dan tidak ada masalah yang dibuat.';
+
+  @override
+  String get aiProblems => 'Masalah';
+
+  @override
+  String get aiLooksOk => 'Terlihat baik';
+
+  @override
+  String get aiNotVisible => 'Tidak terlihat di foto';
+
+  @override
+  String aiAreasMissing(String areas) {
+    return 'Belum difoto: $areas';
+  }
+
+  @override
+  String get aiPhotosUnclear => 'Foto terlalu tidak jelas untuk dinilai.';
+
+  @override
+  String get aiIsItClean => 'Apakah benar-benar bersih?';
+
+  @override
+  String get aiMarkClean => 'Bersih';
+
+  @override
+  String get aiMarkNotClean => 'Tidak bersih';
+
+  @override
+  String get aiReviewNoteHint => 'Catatan (opsional)';
+
+  @override
+  String get aiCleanClosesIssue =>
+      'Menandai bersih akan menutup masalah dari AI sebagai alarm palsu.';
+
+  @override
+  String get aiOwnChecklist =>
+      'Anda yang mengirim checklist ini, jadi manajer lain yang harus meninjaunya.';
+
+  @override
+  String get aiReviewSaved => 'Tinjauan disimpan';
+
+  @override
+  String aiReviewedAt(String time) {
+    return 'Ditinjau $time';
+  }
+
+  @override
+  String get aiOpenIssue => 'Masalah dari AI';
+
+  @override
+  String get aiOpenRestockIssue => 'Masalah isi ulang';
+
+  @override
+  String aiToReviewN(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cek foto AI perlu ditinjau',
+      one: '1 cek foto AI perlu ditinjau',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiReviewEntrySubtitle => 'Konfirmasi atau koreksi temuan AI';
+
+  @override
+  String get eventDismissed => 'Ditutup sebagai alarm palsu';
+
+  @override
+  String fromAiCheck(String name) {
+    return 'Cek foto AI · $name';
+  }
+
+  @override
+  String get photoAreasNeeded => 'Ambil foto:';
+
+  @override
+  String get exampleLabel => 'Contoh';
+
+  @override
+  String get aiCheckingPhotos => 'Memeriksa foto Anda…';
+
+  @override
+  String aiAlsoPhotograph(String areas) {
+    return 'Foto juga: $areas';
+  }
+
+  @override
+  String get aiAllAreasCovered => 'Semua area sudah ada di foto';
+
+  @override
+  String get aiPhotoUnclearHint =>
+      'Ada foto yang kurang jelas. Ambil ulang jika bisa.';
 }

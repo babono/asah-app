@@ -13,6 +13,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/utils/format.dart';
 import '../../core/utils/location.dart';
 import '../../core/widgets/widgets.dart';
+import '../ai_check/ai_check_repository.dart';
 import '../session/session_provider.dart';
 import '../sync/sync_service.dart';
 import 'checklist_repository.dart';
@@ -76,6 +77,10 @@ class _FillFormState extends ConsumerState<_FillForm> {
   bool _submitting = false;
   bool _showMissing = false;
 
+  /// Photo-area hints per item: checking (result null) or the latest answer.
+  final _coverage = <String, ({bool checking, PhotoCoverage? result})>{};
+  final _coverageRequest = <String, int>{};
+
   @override
   void initState() {
     super.initState();
@@ -113,6 +118,38 @@ class _FillFormState extends ConsumerState<_FillForm> {
     final photo = await capturePhoto();
     if (photo == null) return;
     _update(() => _answer(item.id).photoPaths.add(photo.path));
+    unawaited(_checkCoverage(item));
+  }
+
+  void _removePhoto(ChecklistItem item, String path) {
+    _update(() => _answer(item.id).photoPaths.remove(path));
+    unawaited(_checkCoverage(item));
+  }
+
+  /// Soft hint ("also take a photo of the inside"). Online only, never blocks
+  /// submitting, and any failure just hides the hint.
+  Future<void> _checkCoverage(ChecklistItem item) async {
+    if (!item.hasPhotoAreas) return;
+    final paths = List.of(_answers[item.id]?.photoPaths ?? const <String>[]);
+    final request = (_coverageRequest[item.id] ?? 0) + 1;
+    _coverageRequest[item.id] = request;
+    if (paths.isEmpty || !(ref.read(isOnlineProvider).value ?? true)) {
+      setState(() => _coverage.remove(item.id));
+      return;
+    }
+    setState(() => _coverage[item.id] = (checking: true, result: null));
+    PhotoCoverage? result;
+    try {
+      result = await ref.read(aiCheckRepositoryProvider).precheck(item, paths);
+    } catch (_) {}
+    if (!mounted || _coverageRequest[item.id] != request) return;
+    setState(() {
+      if (result == null) {
+        _coverage.remove(item.id);
+      } else {
+        _coverage[item.id] = (checking: false, result: result);
+      }
+    });
   }
 
   Future<void> _submit() async {
@@ -299,6 +336,7 @@ class _FillFormState extends ConsumerState<_FillForm> {
             const SizedBox(height: 4),
             Text(item.helpText!, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
           ],
+          if (item.hasPhotoAreas) ...[const SizedBox(height: 8), _PhotoAreas(areas: item.photoAreas)],
           const SizedBox(height: 12),
           ..._input(item, a),
           if (item.allowsPhoto && item.answerType != AnswerType.photo) ...[
@@ -408,13 +446,92 @@ class _FillFormState extends ConsumerState<_FillForm> {
         for (final p in photos)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: LocalPhoto(p, onRemove: () => _update(() => _answer(item.id).photoPaths.remove(p))),
+            child: LocalPhoto(p, onRemove: () => _removePhoto(item, p)),
           ),
         _TakePhotoButton(
           compact: photos.isNotEmpty || !item.needsPhoto,
           label: photos.isEmpty ? l10n.takePhoto : l10n.addAnotherPhoto,
           onTap: () => _takePhoto(item),
         ),
+        if (photos.isNotEmpty) ?_coverageHint(item),
+      ],
+    );
+  }
+
+  Widget? _coverageHint(ChecklistItem item) {
+    final l10n = context.l10n;
+    final c = _coverage[item.id];
+    if (c == null) return null;
+    final Widget hint;
+    if (c.checking) {
+      hint = Row(
+        children: [
+          const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
+          const SizedBox(width: 8),
+          Text(l10n.aiCheckingPhotos, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+        ],
+      );
+    } else if (c.result!.missing.isNotEmpty) {
+      hint = InfoBanner(
+        icon: Icons.add_a_photo_outlined,
+        text: l10n.aiAlsoPhotograph(c.result!.missing.map((a) => a.label).join(', ')),
+        danger: true,
+      );
+    } else if (!c.result!.photoUsable) {
+      hint = InfoBanner(icon: Icons.blur_on, text: l10n.aiPhotoUnclearHint, danger: true);
+    } else {
+      hint = InfoBanner(icon: Icons.check_circle_outline, text: l10n.aiAllAreasCovered);
+    }
+    return Padding(padding: const EdgeInsets.only(top: 10), child: hint);
+  }
+}
+
+/// The areas staff must photograph, with the manager's example photos.
+class _PhotoAreas extends StatelessWidget {
+  const _PhotoAreas({required this.areas});
+  final List<PhotoArea> areas;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.photoAreasNeeded, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+        for (final a in areas) ...[
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.only(top: 2),
+                  child: Icon(Icons.photo_camera_outlined, size: 16, color: AppColors.textSecondary),
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(a.label, style: const TextStyle(fontSize: 13, color: AppColors.textStrong)),
+                ),
+              ],
+            ),
+          ),
+          if (a.referenceMediaIds.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 6, left: 22),
+              child: SizedBox(
+                height: 96,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: a.referenceMediaIds.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 8),
+                  itemBuilder: (_, i) => SizedBox(
+                    width: 128,
+                    child: MediaImage(a.referenceMediaIds[i], height: 96, caption: l10n.exampleLabel),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ],
     );
   }

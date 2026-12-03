@@ -1496,4 +1496,149 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get youLabel => 'You';
+
+  @override
+  String get aiReviewTitle => 'AI photo review';
+
+  @override
+  String get aiNeedsReview => 'Needs review';
+
+  @override
+  String get aiAllChecks => 'All checks';
+
+  @override
+  String get aiNothingToReview =>
+      'Nothing to review. The AI found no problems in recent photos.';
+
+  @override
+  String get aiNoChecksYet => 'No AI photo checks yet.';
+
+  @override
+  String get aiVerdictClean => 'Looks clean';
+
+  @override
+  String get aiVerdictNotClean => 'Problem seen';
+
+  @override
+  String get aiVerdictUnsure => 'AI unsure';
+
+  @override
+  String get aiVerdictFailed => 'Not checked';
+
+  @override
+  String aiConfidence(String pct) {
+    return '$pct sure';
+  }
+
+  @override
+  String get aiReviewedClean => 'Reviewed: clean';
+
+  @override
+  String get aiReviewedNotClean => 'Reviewed: not clean';
+
+  @override
+  String get aiRestock => 'Restock';
+
+  @override
+  String aiRestockItems(String items) {
+    return 'Restock: $items';
+  }
+
+  @override
+  String get aiShadowNote =>
+      'Trial mode: staff don\'t see this and no issues are raised.';
+
+  @override
+  String get aiProblems => 'Problems';
+
+  @override
+  String get aiLooksOk => 'Looks OK';
+
+  @override
+  String get aiNotVisible => 'Not visible in the photos';
+
+  @override
+  String aiAreasMissing(String areas) {
+    return 'Not photographed: $areas';
+  }
+
+  @override
+  String get aiPhotosUnclear => 'The photos were too unclear to judge.';
+
+  @override
+  String get aiIsItClean => 'Is it actually clean?';
+
+  @override
+  String get aiMarkClean => 'Clean';
+
+  @override
+  String get aiMarkNotClean => 'Not clean';
+
+  @override
+  String get aiReviewNoteHint => 'Note (optional)';
+
+  @override
+  String get aiCleanClosesIssue =>
+      'Marking it clean closes the AI issue as a false alarm.';
+
+  @override
+  String get aiOwnChecklist =>
+      'You submitted this checklist, so another manager has to review it.';
+
+  @override
+  String get aiReviewSaved => 'Review saved';
+
+  @override
+  String aiReviewedAt(String time) {
+    return 'Reviewed $time';
+  }
+
+  @override
+  String get aiOpenIssue => 'AI issue';
+
+  @override
+  String get aiOpenRestockIssue => 'Restock issue';
+
+  @override
+  String aiToReviewN(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count AI photo checks to review',
+      one: '1 AI photo check to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiReviewEntrySubtitle => 'Confirm or overrule what the AI saw';
+
+  @override
+  String get eventDismissed => 'Closed as a false alarm';
+
+  @override
+  String fromAiCheck(String name) {
+    return 'AI photo check · $name';
+  }
+
+  @override
+  String get photoAreasNeeded => 'Take photos of:';
+
+  @override
+  String get exampleLabel => 'Example';
+
+  @override
+  String get aiCheckingPhotos => 'Checking your photos…';
+
+  @override
+  String aiAlsoPhotograph(String areas) {
+    return 'Also take a photo of: $areas';
+  }
+
+  @override
+  String get aiAllAreasCovered => 'All areas are in the photos';
+
+  @override
+  String get aiPhotoUnclearHint =>
+      'A photo looks unclear. Retake it if you can.';
 }

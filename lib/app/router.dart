@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/supabase/supabase_providers.dart';
+import '../features/ai_check/ai_review_screens.dart';
 import '../features/auth/sign_in_screen.dart';
 import '../features/checklists/checklist_fill_screen.dart';
 import '../features/checklists/run_detail_screen.dart';
@@ -70,6 +71,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       route('/team/signoffs', (_) => const SignoffsScreen()),
       route('/team/:userId', (s) => StaffDetailScreen(userId: p(s, 'userId'))),
       route('/outlet/:id', (s) => ManagerTodayScreen(outletId: p(s, 'id'))),
+      route('/ai-review', (s) => AiReviewScreen(outletId: s.uri.queryParameters['outlet'])),
+      route('/ai-review/:id', (s) => AiCheckDetailScreen(checkId: p(s, 'id'))),
       route('/notifications', (_) => const NotificationsScreen()),
       route('/certificates', (_) => const CertificatesScreen()),
     ],
