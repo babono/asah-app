@@ -94,6 +94,15 @@ class _FillFormState extends ConsumerState<_FillForm> {
         _textControllers[item.id] = TextEditingController(text: a?.text ?? '');
       }
     }
+    // Photos restored from a draft get the area hint too, not only new ones.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      for (final item in widget.items) {
+        if (item.hasPhotoAreas && (_answers[item.id]?.photoPaths.isNotEmpty ?? false)) {
+          unawaited(_checkCoverage(item));
+        }
+      }
+    });
   }
 
   @override
@@ -141,7 +150,9 @@ class _FillFormState extends ConsumerState<_FillForm> {
     PhotoCoverage? result;
     try {
       result = await ref.read(aiCheckRepositoryProvider).precheck(item, paths);
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('ai-photo-precheck failed: $e');
+    }
     if (!mounted || _coverageRequest[item.id] != request) return;
     setState(() {
       if (result == null) {
