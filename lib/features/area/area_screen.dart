@@ -6,6 +6,8 @@ import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/widgets.dart';
+import '../ai_check/ai_check_repository.dart';
+import '../ai_check/ai_review_screens.dart';
 import '../issues/issue_widgets.dart';
 import '../notifications/notifications_screen.dart';
 import '../session/session_provider.dart';
@@ -30,7 +32,10 @@ class AreaScreen extends ConsumerWidget {
     return SafeArea(
       bottom: false,
       child: RefreshIndicator(
-        onRefresh: () async => ref.invalidate(dashboardProvider(key)),
+        onRefresh: () async {
+          ref.invalidate(dashboardProvider(key));
+          ref.invalidate(aiChecksProvider);
+        },
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
           children: [
@@ -61,6 +66,7 @@ class AreaScreen extends ConsumerWidget {
                       StatTile(value: Fmt.pct(d.trainingPct), label: l10n.trainingOnSchedule),
                     ],
                   ),
+                  const AiReviewEntry(),
                   const SizedBox(height: 24),
                   SectionTitle(l10n.byOutlet),
                   for (final o in outlets)

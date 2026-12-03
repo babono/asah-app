@@ -4,6 +4,30 @@ enum AnswerType { yesNo, number, text, photo }
 
 enum PhotoRule { none, optional, required }
 
+/// A part of the place staff must photograph for an AI-checked item, e.g.
+/// "Bilik toilet", with optional example photos from head office.
+class PhotoArea {
+  const PhotoArea({required this.key, required this.label, this.referenceMediaIds = const []});
+  final String key;
+  final String label;
+  final List<String> referenceMediaIds;
+
+  static List<PhotoArea> listFromJson(Object? j) => [
+        for (final v in (j as List?) ?? const [])
+          if (v is Map && v['key'] is String && v['label'] is String)
+            PhotoArea(
+              key: v['key'] as String,
+              label: v['label'] as String,
+              referenceMediaIds: [
+                for (final id in (v['reference_media_ids'] as List?) ?? const [])
+                  if (id is String) id,
+              ],
+            ),
+      ];
+
+  Map<String, dynamic> toJson() => {'key': key, 'label': label, 'reference_media_ids': referenceMediaIds};
+}
+
 class ChecklistItem {
   const ChecklistItem({
     required this.id,
@@ -16,6 +40,8 @@ class ChecklistItem {
     this.maxValue,
     this.unit,
     this.failOnNo = true,
+    this.aiCheck = false,
+    this.photoAreas = const [],
   });
 
   final String id;
@@ -29,7 +55,14 @@ class ChecklistItem {
   final String? unit;
   final bool failOnNo;
 
-  static const select = 'id, sort, label, help_text, answer_type, photo_rule, min_value, max_value, unit, fail_on_no';
+  /// Photos of this item are checked by AI after submit (staff never see the verdict).
+  final bool aiCheck;
+
+  /// Areas the photos should cover; the app hints when one is missing.
+  final List<PhotoArea> photoAreas;
+
+  static const select = 'id, sort, label, help_text, answer_type, photo_rule, min_value, max_value, unit, fail_on_no, '
+      'ai_check_enabled, ai_views';
 
   factory ChecklistItem.fromJson(Map<String, dynamic> j) => ChecklistItem(
         id: j['id'] as String,
@@ -51,6 +84,8 @@ class ChecklistItem {
         maxValue: asNum(j['max_value']),
         unit: j['unit'] as String?,
         failOnNo: (j['fail_on_no'] as bool?) ?? true,
+        aiCheck: (j['ai_check_enabled'] as bool?) ?? false,
+        photoAreas: PhotoArea.listFromJson(j['ai_views']),
       );
 
   Map<String, dynamic> toJson() => {
@@ -69,7 +104,12 @@ class ChecklistItem {
         'max_value': maxValue,
         'unit': unit,
         'fail_on_no': failOnNo,
+        'ai_check_enabled': aiCheck,
+        'ai_views': [for (final a in photoAreas) a.toJson()],
       };
+
+  /// The pre-submit "missing photo area" hint applies to this item.
+  bool get hasPhotoAreas => aiCheck && photoAreas.isNotEmpty;
 
   bool get needsPhoto => photoRule == PhotoRule.required || answerType == AnswerType.photo;
   bool get allowsPhoto => photoRule != PhotoRule.none || answerType == AnswerType.photo;

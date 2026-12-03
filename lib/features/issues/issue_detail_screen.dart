@@ -143,6 +143,7 @@ class _Timeline extends StatelessWidget {
             'accepted' => l10n.eventAccepted,
             'reopened' => l10n.eventReopened,
             'escalated' => l10n.eventEscalated,
+            'dismissed' => l10n.eventDismissed,
             _ => l10n.eventComment,
           },
           subtitle: [

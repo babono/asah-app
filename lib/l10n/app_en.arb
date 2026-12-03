@@ -1028,5 +1028,94 @@
   "managersCanJoinScheduled": "Outlet and area managers can see this session and may join.",
   "formalTrainingsScheduled": "Formal trainings scheduled",
   "reply": "Reply",
-  "youLabel": "You"
+  "youLabel": "You",
+  "aiReviewTitle": "AI photo review",
+  "aiNeedsReview": "Needs review",
+  "aiAllChecks": "All checks",
+  "aiNothingToReview": "Nothing to review. The AI found no problems in recent photos.",
+  "aiNoChecksYet": "No AI photo checks yet.",
+  "aiVerdictClean": "Looks clean",
+  "aiVerdictNotClean": "Problem seen",
+  "aiVerdictUnsure": "AI unsure",
+  "aiVerdictFailed": "Not checked",
+  "aiConfidence": "{pct} sure",
+  "@aiConfidence": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "aiReviewedClean": "Reviewed: clean",
+  "aiReviewedNotClean": "Reviewed: not clean",
+  "aiRestock": "Restock",
+  "aiRestockItems": "Restock: {items}",
+  "@aiRestockItems": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "aiShadowNote": "Trial mode: staff don't see this and no issues are raised.",
+  "aiProblems": "Problems",
+  "aiLooksOk": "Looks OK",
+  "aiNotVisible": "Not visible in the photos",
+  "aiAreasMissing": "Not photographed: {areas}",
+  "@aiAreasMissing": {
+    "placeholders": {
+      "areas": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPhotosUnclear": "The photos were too unclear to judge.",
+  "aiIsItClean": "Is it actually clean?",
+  "aiMarkClean": "Clean",
+  "aiMarkNotClean": "Not clean",
+  "aiReviewNoteHint": "Note (optional)",
+  "aiCleanClosesIssue": "Marking it clean closes the AI issue as a false alarm.",
+  "aiOwnChecklist": "You submitted this checklist, so another manager has to review it.",
+  "aiReviewSaved": "Review saved",
+  "aiReviewedAt": "Reviewed {time}",
+  "@aiReviewedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "aiOpenIssue": "AI issue",
+  "aiOpenRestockIssue": "Restock issue",
+  "aiToReviewN": "{count, plural, =1{1 AI photo check to review} other{{count} AI photo checks to review}}",
+  "@aiToReviewN": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiReviewEntrySubtitle": "Confirm or overrule what the AI saw",
+  "eventDismissed": "Closed as a false alarm",
+  "fromAiCheck": "AI photo check · {name}",
+  "@fromAiCheck": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoAreasNeeded": "Take photos of:",
+  "exampleLabel": "Example",
+  "aiCheckingPhotos": "Checking your photos…",
+  "aiAlsoPhotograph": "Also take a photo of: {areas}",
+  "@aiAlsoPhotograph": {
+    "placeholders": {
+      "areas": {
+        "type": "String"
+      }
+    }
+  },
+  "aiAllAreasCovered": "All areas are in the photos",
+  "aiPhotoUnclearHint": "A photo looks unclear. Retake it if you can."
 }

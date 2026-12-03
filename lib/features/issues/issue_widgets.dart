@@ -32,6 +32,7 @@ String issueSourceLabel(BuildContext context, Issue i) {
   return switch (i.source) {
     'checklist' => l10n.fromChecklist(i.runName ?? ''),
     'audit' => l10n.fromAudit(i.runName ?? ''),
+    'ai_check' => l10n.fromAiCheck(i.runName ?? ''),
     _ => l10n.raisedByHand,
   };
 }

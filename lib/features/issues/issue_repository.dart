@@ -32,7 +32,7 @@ class Issue {
 
   final String id;
   final String outletId;
-  final String source; // checklist | audit | manual
+  final String source; // checklist | audit | manual | ai_check
   final String? runId;
   final String? responseId;
   final String title;

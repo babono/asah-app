@@ -8,6 +8,8 @@ import '../../core/supabase/supabase_providers.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/widgets.dart';
+import '../ai_check/ai_review_screens.dart';
+import '../ai_check/ai_check_repository.dart';
 import '../checklists/checklist_repository.dart';
 import '../checklists/models.dart';
 import '../issues/issue_repository.dart';
@@ -62,6 +64,7 @@ class ManagerTodayScreen extends ConsumerWidget {
       ref.invalidate(outletMentorshipsProvider(outlet.id));
       ref.invalidate(outletFormalTrainingsProvider(outlet.id));
       ref.invalidate(myRunsTodayProvider);
+      ref.invalidate(aiChecksProvider);
     }
 
     final content = RefreshIndicator(
@@ -80,6 +83,7 @@ class ManagerTodayScreen extends ConsumerWidget {
             const SizedBox(height: 16),
           if (!standalone) const SyncBanner(),
           _Stats(runs: runs.value, issues: issues.value),
+          AiReviewEntry(outletId: outlet.id),
           const SizedBox(height: 24),
           SectionTitle(l10n.checklistsByShift),
           AsyncBody(

@@ -2503,6 +2503,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You'**
   String get youLabel;
+
+  /// No description provided for @aiReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI photo review'**
+  String get aiReviewTitle;
+
+  /// No description provided for @aiNeedsReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review'**
+  String get aiNeedsReview;
+
+  /// No description provided for @aiAllChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'All checks'**
+  String get aiAllChecks;
+
+  /// No description provided for @aiNothingToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to review. The AI found no problems in recent photos.'**
+  String get aiNothingToReview;
+
+  /// No description provided for @aiNoChecksYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No AI photo checks yet.'**
+  String get aiNoChecksYet;
+
+  /// No description provided for @aiVerdictClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks clean'**
+  String get aiVerdictClean;
+
+  /// No description provided for @aiVerdictNotClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem seen'**
+  String get aiVerdictNotClean;
+
+  /// No description provided for @aiVerdictUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'AI unsure'**
+  String get aiVerdictUnsure;
+
+  /// No description provided for @aiVerdictFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked'**
+  String get aiVerdictFailed;
+
+  /// No description provided for @aiConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct} sure'**
+  String aiConfidence(String pct);
+
+  /// No description provided for @aiReviewedClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed: clean'**
+  String get aiReviewedClean;
+
+  /// No description provided for @aiReviewedNotClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed: not clean'**
+  String get aiReviewedNotClean;
+
+  /// No description provided for @aiRestock.
+  ///
+  /// In en, this message translates to:
+  /// **'Restock'**
+  String get aiRestock;
+
+  /// No description provided for @aiRestockItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Restock: {items}'**
+  String aiRestockItems(String items);
+
+  /// No description provided for @aiShadowNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial mode: staff don\'t see this and no issues are raised.'**
+  String get aiShadowNote;
+
+  /// No description provided for @aiProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'Problems'**
+  String get aiProblems;
+
+  /// No description provided for @aiLooksOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks OK'**
+  String get aiLooksOk;
+
+  /// No description provided for @aiNotVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'Not visible in the photos'**
+  String get aiNotVisible;
+
+  /// No description provided for @aiAreasMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not photographed: {areas}'**
+  String aiAreasMissing(String areas);
+
+  /// No description provided for @aiPhotosUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'The photos were too unclear to judge.'**
+  String get aiPhotosUnclear;
+
+  /// No description provided for @aiIsItClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it actually clean?'**
+  String get aiIsItClean;
+
+  /// No description provided for @aiMarkClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean'**
+  String get aiMarkClean;
+
+  /// No description provided for @aiMarkNotClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Not clean'**
+  String get aiMarkNotClean;
+
+  /// No description provided for @aiReviewNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get aiReviewNoteHint;
+
+  /// No description provided for @aiCleanClosesIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Marking it clean closes the AI issue as a false alarm.'**
+  String get aiCleanClosesIssue;
+
+  /// No description provided for @aiOwnChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'You submitted this checklist, so another manager has to review it.'**
+  String get aiOwnChecklist;
+
+  /// No description provided for @aiReviewSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Review saved'**
+  String get aiReviewSaved;
+
+  /// No description provided for @aiReviewedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed {time}'**
+  String aiReviewedAt(String time);
+
+  /// No description provided for @aiOpenIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'AI issue'**
+  String get aiOpenIssue;
+
+  /// No description provided for @aiOpenRestockIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Restock issue'**
+  String get aiOpenRestockIssue;
+
+  /// No description provided for @aiToReviewN.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 AI photo check to review} other{{count} AI photo checks to review}}'**
+  String aiToReviewN(int count);
+
+  /// No description provided for @aiReviewEntrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm or overrule what the AI saw'**
+  String get aiReviewEntrySubtitle;
+
+  /// No description provided for @eventDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed as a false alarm'**
+  String get eventDismissed;
+
+  /// No description provided for @fromAiCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'AI photo check · {name}'**
+  String fromAiCheck(String name);
+
+  /// No description provided for @photoAreasNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photos of:'**
+  String get photoAreasNeeded;
+
+  /// No description provided for @exampleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get exampleLabel;
+
+  /// No description provided for @aiCheckingPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your photos…'**
+  String get aiCheckingPhotos;
+
+  /// No description provided for @aiAlsoPhotograph.
+  ///
+  /// In en, this message translates to:
+  /// **'Also take a photo of: {areas}'**
+  String aiAlsoPhotograph(String areas);
+
+  /// No description provided for @aiAllAreasCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'All areas are in the photos'**
+  String get aiAllAreasCovered;
+
+  /// No description provided for @aiPhotoUnclearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A photo looks unclear. Retake it if you can.'**
+  String get aiPhotoUnclearHint;
 }
 
 class _AppLocalizationsDelegate
