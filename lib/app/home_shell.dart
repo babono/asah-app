@@ -19,6 +19,7 @@ import '../features/sync/sync_service.dart';
 import '../features/team/team_screen.dart';
 import '../features/today/manager_today_screen.dart';
 import '../features/today/staff_today_screen.dart';
+import 'live_updates.dart';
 
 enum HomeTab { today, managerToday, area, learn, mentor, issues, team, audits, me }
 
@@ -74,6 +75,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       if (s != null) ref.read(localeProvider.notifier).adoptProfileDefault(s.profile.locale);
     });
     final session = ref.watch(sessionProvider);
+    ref.watch(liveUpdatesProvider); // screens refresh by themselves
 
     return session.when(
       loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
