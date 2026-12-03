@@ -229,7 +229,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String signOutUnsynced(int count) {
-    return '$count items have not synced yet and will be lost.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items are not sent yet. They stay on this phone and are sent the next time you sign in.',
+      one:
+          '1 item is not sent yet. It stays on this phone and is sent the next time you sign in.',
+    );
+    return '$_temp0';
   }
 
   @override

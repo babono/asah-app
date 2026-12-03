@@ -521,7 +521,7 @@ abstract class AppLocalizations {
   /// No description provided for @signOutUnsynced.
   ///
   /// In en, this message translates to:
-  /// **'{count} items have not synced yet and will be lost.'**
+  /// **'{count, plural, =1{1 item is not sent yet. It stays on this phone and is sent the next time you sign in.} other{{count} items are not sent yet. They stay on this phone and are sent the next time you sign in.}}'**
   String signOutUnsynced(int count);
 
   /// No description provided for @hiName.

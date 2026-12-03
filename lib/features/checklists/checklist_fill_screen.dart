@@ -133,7 +133,7 @@ class _FillFormState extends ConsumerState<_FillForm> {
     final paths = List.of(_answers[item.id]?.photoPaths ?? const <String>[]);
     final request = (_coverageRequest[item.id] ?? 0) + 1;
     _coverageRequest[item.id] = request;
-    if (paths.isEmpty || !(ref.read(isOnlineProvider).value ?? true)) {
+    if (paths.isEmpty) {
       setState(() => _coverage.remove(item.id));
       return;
     }
@@ -200,15 +200,8 @@ class _FillFormState extends ConsumerState<_FillForm> {
         'captured_at': DateTime.now().toUtc().toIso8601String(),
       });
 
-      final online = ref.read(isOnlineProvider).value ?? true;
-      if (!online) {
-        if (mounted) {
-          showSnack(context, l10n.savedOfflineWillSync);
-          context.pop();
-        }
-        return;
-      }
-
+      // Always try: the phone's "offline" reading can be wrong. A real network
+      // failure keeps the job queued and it is retried automatically.
       final result = await sync.run(job.id);
       if (!mounted) return;
       switch (result.outcome) {

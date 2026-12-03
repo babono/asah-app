@@ -42,10 +42,12 @@ class LocalStore {
 
   Iterable<String> keysWithPrefix(String prefix) => _prefs.getKeys().where((k) => k.startsWith(prefix));
 
-  /// Wipe everything tied to the signed-in user (drafts, cache, outbox).
+  /// Wipe what was loaded for the signed-in user (drafts, cache). The outbox is
+  /// kept: each job belongs to the person who queued it and is only sent from
+  /// their session, so unsent work survives a sign-out on a shared phone.
   Future<void> clearUserData() async {
     for (final k in _prefs.getKeys().toList()) {
-      if (!k.startsWith('pref:')) await _prefs.remove(k);
+      if (!k.startsWith('pref:') && !k.startsWith('outbox:')) await _prefs.remove(k);
     }
   }
 }

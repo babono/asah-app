@@ -84,7 +84,7 @@
   "accountNotReadyBody": "Your account has no profile yet or is inactive. Ask your outlet manager or HQ to set it up.",
   "signOut": "Sign out",
   "signOutQ": "Sign out?",
-  "signOutUnsynced": "{count} items have not synced yet and will be lost.",
+  "signOutUnsynced": "{count, plural, =1{1 item is not sent yet. It stays on this phone and is sent the next time you sign in.} other{{count} items are not sent yet. They stay on this phone and are sent the next time you sign in.}}",
   "@signOutUnsynced": {
     "placeholders": {
       "count": {

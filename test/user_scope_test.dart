@@ -71,4 +71,19 @@ void main() {
     expect(jobs.map((j) => j.payload['run_id']), ['r1']);
     expect(jobs.single.userId, 'putu');
   });
+
+  test('signing out keeps unsent work, wipes everything else', () async {
+    SharedPreferences.setMockInitialValues({
+      'outbox:jobs': '[]',
+      'draft:r1': '{}',
+      'cache:runs': '[]',
+      'pref:locale': 'id',
+    });
+    final store = await LocalStore.open();
+    await store.clearUserData();
+    expect(store.getString('outbox:jobs'), '[]');
+    expect(store.getString('pref:locale'), 'id');
+    expect(store.getString('draft:r1'), isNull);
+    expect(store.getString('cache:runs'), isNull);
+  });
 }
