@@ -230,7 +230,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String signOutUnsynced(int count) {
-    return '$count data belum tersinkron dan akan hilang.';
+    return '$count data belum terkirim. Data tetap tersimpan di HP ini dan dikirim saat Anda masuk lagi.';
   }
 
   @override

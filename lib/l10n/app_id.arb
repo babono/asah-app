@@ -70,7 +70,7 @@
   "accountNotReadyBody": "Akun Anda belum punya profil atau tidak aktif. Minta manajer outlet atau HQ untuk mengaturnya.",
   "signOut": "Keluar",
   "signOutQ": "Keluar?",
-  "signOutUnsynced": "{count} data belum tersinkron dan akan hilang.",
+  "signOutUnsynced": "{count} data belum terkirim. Data tetap tersimpan di HP ini dan dikirim saat Anda masuk lagi.",
   "hiName": "Halo, {name}",
   "todaysTasks": "Tugas hari ini",
   "doneOfTotal": "{done} dari {total} selesai",

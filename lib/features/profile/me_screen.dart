@@ -106,9 +106,14 @@ class MeScreen extends ConsumerWidget {
           const SizedBox(height: 28),
           OutlinedButton.icon(
             onPressed: () async {
-              if (sync.pending > 0) {
+              // Send what is waiting while this person is still signed in.
+              final notifier = ref.read(syncProvider.notifier);
+              if (ref.read(syncProvider).pending > 0) await notifier.processAll();
+              final left = ref.read(syncProvider).pending;
+              if (left > 0) {
+                if (!context.mounted) return;
                 final go = await confirmDialog(context,
-                    title: l10n.signOutQ, message: l10n.signOutUnsynced(sync.pending), confirm: l10n.signOut);
+                    title: l10n.signOutQ, message: l10n.signOutUnsynced(left), confirm: l10n.signOut);
                 if (!go) return;
               }
               await ref.read(localStoreProvider).clearUserData();

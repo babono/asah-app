@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:cross_file/cross_file.dart';
@@ -94,6 +95,13 @@ class SyncController extends Notifier<SyncState> {
   /// Jobs queued by other people on this phone: kept in storage, never shown or sent.
   List<OutboxJob> _others = const [];
 
+  /// Jobs being sent right now, so a retry never sends the same one twice.
+  final _inFlight = <String, Future<JobResult>>{};
+
+  /// How often waiting work is retried. The phone's "online" reading is not
+  /// trusted on its own: it can say offline (or stay online) when it is wrong.
+  static const retryEvery = Duration(seconds: 30);
+
   @override
   SyncState build() {
     // Rebuilt when someone else signs in, so the in-memory queue never carries over.
@@ -107,6 +115,12 @@ class SyncController extends Notifier<SyncState> {
     ref.listen(isOnlineProvider, (prev, next) {
       if (next.value == true && prev?.value != true) processAll();
     });
+    final timer = Timer.periodic(retryEvery, (_) {
+      if (state.pending > 0) processAll();
+    });
+    ref.onDispose(timer.cancel);
+    // Someone signing back in sends what they left waiting.
+    if (_userId != null && jobs.any((j) => !j.failed)) Future.microtask(processAll);
     return SyncState(jobs: jobs);
   }
 
@@ -128,7 +142,15 @@ class SyncController extends Notifier<SyncState> {
   /// Runs one job now and reports how it went. Network failures keep the job
   /// queued; rule failures (outside the outlet, run already missed) mark it
   /// failed so the person can see why.
-  Future<JobResult> run(String jobId) async {
+  Future<JobResult> run(String jobId) {
+    final running = _inFlight[jobId];
+    if (running != null) return running;
+    final future = _run(jobId).whenComplete(() => _inFlight.remove(jobId));
+    _inFlight[jobId] = future;
+    return future;
+  }
+
+  Future<JobResult> _run(String jobId) async {
     final job = state.jobs.where((j) => j.id == jobId).firstOrNull;
     if (job == null) return const JobResult(JobOutcome.done);
     JobResult result;
@@ -155,8 +177,13 @@ class SyncController extends Notifier<SyncState> {
     return result;
   }
 
-  Future<void> processAll() async {
-    if (state.running) return;
+  Future<void>? _processing;
+
+  /// Sends every waiting job in order. A second call while one is running waits
+  /// for that run instead of starting another.
+  Future<void> processAll() => _processing ??= _processAll().whenComplete(() => _processing = null);
+
+  Future<void> _processAll() async {
     state = SyncState(jobs: state.jobs, running: true);
     try {
       for (final job in state.jobs.where((j) => !j.failed).toList()) {
