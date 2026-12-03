@@ -1,7 +1,9 @@
 import 'package:asah/core/offline/local_store.dart';
 import 'package:asah/core/supabase/supabase_providers.dart';
 import 'package:asah/features/issues/issue_repository.dart';
+import 'package:asah/core/offline/connectivity.dart';
 import 'package:asah/features/learning/learning_repository.dart';
+import 'package:asah/features/sync/sync_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -41,5 +43,32 @@ void main() {
     expect(issues.length, greaterThan(1));
     expect(identical(issues.first, issues.last), isFalse);
     expect(identical(learning.first, learning.last), isFalse);
+  });
+
+  test("the outbox only holds the signed-in person's work", () async {
+    SharedPreferences.setMockInitialValues({});
+    final store = await LocalStore.open();
+    final container = ProviderContainer(overrides: [
+      localStoreProvider.overrideWithValue(store),
+      supabaseProvider.overrideWithValue(SupabaseClient('http://localhost', 'test-key')),
+      currentUserIdProvider.overrideWith((ref) => ref.watch(_user)),
+      isOnlineProvider.overrideWith((ref) => Stream.value(false)),
+    ]);
+    addTearDown(container.dispose);
+    container.listen(syncProvider, (_, _) {});
+
+    await container.read(syncProvider.notifier).enqueue('checklist_submit', {'run_id': 'r1'});
+    expect(container.read(syncProvider).pending, 1);
+
+    // Putu hands the phone to the manager without sending it.
+    container.read(_user.notifier).set('made');
+    expect(container.read(syncProvider).jobs, isEmpty);
+    await container.read(syncProvider.notifier).enqueue('complete_block', {'block_id': 'b1'});
+
+    // Putu signs in again: their checklist is still waiting, the manager's job is not shown.
+    container.read(_user.notifier).set('putu');
+    final jobs = container.read(syncProvider).jobs;
+    expect(jobs.map((j) => j.payload['run_id']), ['r1']);
+    expect(jobs.single.userId, 'putu');
   });
 }

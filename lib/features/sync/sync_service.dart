@@ -7,6 +7,7 @@ import 'package:uuid/uuid.dart';
 import '../../core/media/media_repository.dart';
 import '../../core/offline/connectivity.dart';
 import '../../core/offline/local_store.dart';
+import '../../core/supabase/supabase_providers.dart';
 import '../../core/utils/errors.dart';
 import '../checklists/checklist_repository.dart';
 import '../checklists/draft_store.dart';
@@ -21,6 +22,7 @@ class OutboxJob {
     required this.type,
     required this.payload,
     required this.createdAt,
+    this.userId,
     this.failed = false,
     this.error,
   });
@@ -29,6 +31,11 @@ class OutboxJob {
   final String type; // checklist_submit | complete_block
   final Map<String, dynamic> payload;
   final DateTime createdAt;
+
+  /// Who queued it. Only that person's session sends it: on a shared phone the
+  /// next person must never submit someone else's checklist. Null on jobs saved
+  /// before this field existed.
+  final String? userId;
   bool failed;
   String? error;
 
@@ -39,6 +46,7 @@ class OutboxJob {
         'type': type,
         'payload': payload,
         'created_at': createdAt.toIso8601String(),
+        'user_id': userId,
         'failed': failed,
         'error': error,
       };
@@ -48,6 +56,7 @@ class OutboxJob {
         type: j['type'] as String,
         payload: Map<String, dynamic>.from(j['payload'] as Map),
         createdAt: DateTime.parse(j['created_at'] as String),
+        userId: j['user_id'] as String?,
         failed: (j['failed'] as bool?) ?? false,
         error: j['error'] as String?,
       );
@@ -80,11 +89,21 @@ class SyncController extends Notifier<SyncState> {
 
   LocalStore get _store => ref.read(localStoreProvider);
 
+  String? _userId;
+
+  /// Jobs queued by other people on this phone: kept in storage, never shown or sent.
+  List<OutboxJob> _others = const [];
+
   @override
   SyncState build() {
-    final jobs = (_store.getList(_key) ?? [])
+    // Rebuilt when someone else signs in, so the in-memory queue never carries over.
+    _userId = ref.watch(currentUserIdProvider);
+    final all = (_store.getList(_key) ?? [])
         .map((j) => OutboxJob.fromJson(Map<String, dynamic>.from(j as Map)))
         .toList();
+    bool mine(OutboxJob j) => _userId != null && (j.userId == null || j.userId == _userId);
+    _others = all.where((j) => !mine(j)).toList();
+    final jobs = all.where(mine).toList();
     ref.listen(isOnlineProvider, (prev, next) {
       if (next.value == true && prev?.value != true) processAll();
     });
@@ -92,12 +111,12 @@ class SyncController extends Notifier<SyncState> {
   }
 
   Future<void> _persist(List<OutboxJob> jobs) async {
-    await _store.setJson(_key, jobs.map((j) => j.toJson()).toList());
+    await _store.setJson(_key, [..._others, ...jobs].map((j) => j.toJson()).toList());
     state = SyncState(jobs: List.of(jobs), running: state.running);
   }
 
   Future<OutboxJob> enqueue(String type, Map<String, dynamic> payload) async {
-    final job = OutboxJob(id: _uuid.v4(), type: type, payload: payload, createdAt: DateTime.now());
+    final job = OutboxJob(id: _uuid.v4(), type: type, payload: payload, createdAt: DateTime.now(), userId: _userId);
     await _persist([...state.jobs, job]);
     return job;
   }
