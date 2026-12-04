@@ -17,7 +17,7 @@ import subprocess
 import sys
 
 BUNDLE_ID = "com.jutaberlian.asah"
-SEMINYAK = "-8.6913,115.1682"  # Dapur Berlian Seminyak, inside its geofence
+RENON = "-8.6705,115.2330"  # YUME Renon, inside its geofence
 
 
 def find_udid(name: str) -> str:
@@ -42,7 +42,7 @@ def main() -> None:
     subprocess.run(["xcrun", "simctl", "boot", udid], capture_output=True)
     subprocess.run(["open", "-a", "Simulator"])
     subprocess.run(["xcrun", "simctl", "bootstatus", udid, "-b"], capture_output=True)
-    subprocess.run(["xcrun", "simctl", "location", udid, "set", SEMINYAK], check=True)
+    subprocess.run(["xcrun", "simctl", "location", udid, "set", RENON], check=True)
     subprocess.run(["xcrun", "simctl", "status_bar", udid, "override", "--time", "17:30",
                     "--batteryState", "charged", "--batteryLevel", "100", "--wifiBars", "3", "--cellularBars", "4"])
 

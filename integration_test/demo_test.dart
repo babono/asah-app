@@ -73,7 +73,7 @@ const budi = '81100000003';
 
 Future<void> scene01SignIn(Demo d) async {
   await d.record('01-sign-in-and-today', () async {
-    await d.say('Sign in', 'Putu, a new server at Dapur Berlian Seminyak, opens ASAH. The app is in Bahasa Indonesia by default.');
+    await d.say('Sign in', 'Putu, a new server at YUME Renon, opens ASAH. The app is in Bahasa Indonesia by default.');
     await d.tap(find.text('EN'));
     await d.say('Sign in', 'She signs in with her phone number. HQ registered it, so no password is needed.');
     await d.type(find.byType(TextField).first, putu);
@@ -221,7 +221,7 @@ Future<void> scene05Mentor(Demo d) async {
 Future<void> scene06Manager(Demo d) async {
   await d.signInQuietly(madeAyu);
   await d.record('06-outlet-manager', () async {
-    await d.say('Outlet manager', "Made Ayu runs Seminyak. Her Today screen shows the outlet's day at a glance.");
+    await d.say('Outlet manager', "Made Ayu runs YUME Renon. Her Today screen shows the outlet's day at a glance.");
     await d.wait(2000);
     await d.scroll(450);
     await d.say('Outlet manager', 'Checklists by shift, then open issues, then training: Gede is behind on Food safety.');
@@ -263,22 +263,22 @@ Future<void> scene07AreaManager(Demo d) async {
     await d.say('Area manager', 'Budi oversees all five outlets. The last 7 days, against the 90% on-time target.');
     await d.wait(2500);
     await d.scroll(420);
-    await d.say('Area manager', 'Kopi Berlian Kuta is falling behind: late checklists and escalated issues.');
-    await d.reveal(find.text('Kopi Berlian Kuta'));
+    await d.say('Area manager', 'YUME Kuta is falling behind: late checklists and escalated issues.');
+    await d.reveal(find.text('YUME Kuta'));
     await d.wait(1500);
-    await d.tap(find.text('Kopi Berlian Kuta'));
+    await d.tap(find.text('YUME Kuta'));
     await d.say('Area manager', "He sees Kuta's day the way its manager does.");
     await d.scroll(450);
     await d.wait(2500);
     await d.back();
     // ignore: avoid_print
-    print('DEMO_LOCATION -8.7180,115.1690'); // the recorder moves the simulator to Kopi Berlian Kuta
+    print('DEMO_LOCATION -8.7180,115.1690'); // the recorder moves the simulator to YUME Kuta
     await d.say('Standar · Audit', 'He visits Kuta and runs an audit from the phone.');
     await d.tapTab(l.audits);
     await d.tap(find.text(l.startAudit).first);
     await d.waitFor(find.text(l.auditForm));
     await d.tap(find.byType(DropdownButtonFormField<String>).first);
-    await d.tap(find.text('Kopi Berlian Kuta').last);
+    await d.tap(find.text('YUME Kuta').last);
     await d.tap(find.widgetWithText(FilledButton, l.startAudit));
     await d.waitFor(find.textContaining('Opening checklist done on time'), timeoutMs: 20000);
     await d.answer('Opening checklist done on time this week', yes: true);
