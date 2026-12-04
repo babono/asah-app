@@ -96,7 +96,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           ),
           bottomNavigationBar: DecoratedBox(
             decoration: BoxDecoration(
-              border: AppColors.palette.dark ? Border(top: BorderSide(color: AppColors.border)) : null,
+              border: AppColors.palette.ornate ? Border(top: BorderSide(color: AppColors.border)) : null,
             ),
             child: NavigationBar(
               selectedIndex: index,

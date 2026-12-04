@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -68,81 +69,125 @@ class ManagerTodayScreen extends ConsumerWidget {
       ref.invalidate(aiChecksProvider);
     }
 
+    final overline =
+        '${l10n.outletManager} · ${DateFormat.EEEE(Localizations.localeOf(context).toString()).format(DateTime.now())}';
+    // Bandar Nelayan: header and stat tiles sit on a full-width navy band
+    // that runs up under the status bar.
+    final band = !standalone && AppColors.palette.band;
+    final head = <Widget>[
+      if (band)
+        BrandBand(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top, 20, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _BrandHeader(overline: overline, outletName: outlet.name, onBand: true),
+                _Stats(runs: runs.value, issues: issues.value),
+              ],
+            ),
+          ),
+        )
+      else ...[
+        if (!standalone && AppColors.palette.ornate)
+          _BrandHeader(overline: overline, outletName: outlet.name)
+        else if (!standalone)
+          TabHeader(
+            padding: const EdgeInsets.fromLTRB(0, 24, 0, 16),
+            overline: overline,
+            title: l10n.outletToday(outlet.name),
+            trailing: const NotificationBell(),
+          )
+        else
+          const SizedBox(height: 16),
+        if (!standalone) const SyncBanner(),
+        _Stats(runs: runs.value, issues: issues.value),
+      ],
+    ];
+    final rest = <Widget>[
+      if (band) ...[const SizedBox(height: 10), const SyncBanner()],
+      AiReviewEntry(outletId: outlet.id),
+      const SizedBox(height: 24),
+      SectionTitle(l10n.checklistsByShift, ornament: 'checklists'),
+      AsyncBody(
+        value: runs,
+        onRetry: () => ref.invalidate(outletRunsTodayProvider(outlet.id)),
+        builder: (list) => list.isEmpty
+            ? EmptyState(icon: Icons.fact_check_outlined, message: l10n.noChecklistsScheduledToday)
+            : _ShiftList(runs: list),
+      ),
+      const SizedBox(height: 24),
+      SectionTitle(
+        l10n.openIssues,
+        ornament: 'issues',
+        trailing: standalone
+            ? null
+            : AppColors.palette.ornate
+                ? _RoundLink(
+                    label: l10n.allIssues,
+                    onTap: () => ref.read(homeTabProvider.notifier).select(HomeTab.issues),
+                  )
+                : TextButton(
+                    onPressed: () => ref.read(homeTabProvider.notifier).select(HomeTab.issues),
+                    child: Text(l10n.allIssues),
+                  ),
+      ),
+      AsyncBody(
+        value: issues,
+        onRetry: () => ref.invalidate(outletIssuesProvider(outlet.id)),
+        builder: (list) {
+          if (list.isEmpty) return EmptyState(icon: Icons.check_circle_outline, message: l10n.noOpenIssues);
+          final names = ref.watch(peopleProvider(peopleKey(list.map((i) => i.assignedTo)))).value ?? {};
+          return Column(
+            children: [
+              for (final i in list.take(6))
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: IssueCard(issue: i, ownerName: names[i.assignedTo]?.name),
+                ),
+            ],
+          );
+        },
+      ),
+      const SizedBox(height: 14),
+      _TrainingSection(outletId: outlet.id),
+      _FormalTrainingsSection(outletId: outlet.id),
+      if (!standalone && session.canFill) ...[
+        const SizedBox(height: 24),
+        const _MyTasks(),
+      ],
+    ];
+
     final content = RefreshIndicator(
       onRefresh: refresh,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        padding: EdgeInsets.fromLTRB(band ? 0 : 20, 0, band ? 0 : 20, 24),
         children: [
-          if (!standalone && AppColors.palette.ornate)
-            _BrandHeader(
-              overline: '${l10n.outletManager} · ${DateFormat.EEEE(Localizations.localeOf(context).toString()).format(DateTime.now())}',
-              outletName: outlet.name,
-            )
-          else if (!standalone)
-            TabHeader(
-              padding: const EdgeInsets.fromLTRB(0, 24, 0, 16),
-              overline: '${l10n.outletManager} · ${DateFormat.EEEE(Localizations.localeOf(context).toString()).format(DateTime.now())}',
-              title: l10n.outletToday(outlet.name),
-              trailing: const NotificationBell(),
-            )
-          else
-            const SizedBox(height: 16),
-          if (!standalone) const SyncBanner(),
-          _Stats(runs: runs.value, issues: issues.value),
-          AiReviewEntry(outletId: outlet.id),
-          const SizedBox(height: 24),
-          SectionTitle(l10n.checklistsByShift, ornament: '点検'),
-          AsyncBody(
-            value: runs,
-            onRetry: () => ref.invalidate(outletRunsTodayProvider(outlet.id)),
-            builder: (list) => list.isEmpty
-                ? EmptyState(icon: Icons.fact_check_outlined, message: l10n.noChecklistsScheduledToday)
-                : _ShiftList(runs: list),
-          ),
-          const SizedBox(height: 24),
-          SectionTitle(
-            l10n.openIssues,
-            ornament: '課題',
-            trailing: standalone
-                ? null
-                : AppColors.palette.ornate
-                    ? _RoundLink(
-                        label: l10n.allIssues,
-                        onTap: () => ref.read(homeTabProvider.notifier).select(HomeTab.issues),
-                      )
-                    : TextButton(
-                        onPressed: () => ref.read(homeTabProvider.notifier).select(HomeTab.issues),
-                        child: Text(l10n.allIssues),
-                      ),
-          ),
-          AsyncBody(
-            value: issues,
-            onRetry: () => ref.invalidate(outletIssuesProvider(outlet.id)),
-            builder: (list) {
-              if (list.isEmpty) return EmptyState(icon: Icons.check_circle_outline, message: l10n.noOpenIssues);
-              final names = ref.watch(peopleProvider(peopleKey(list.map((i) => i.assignedTo)))).value ?? {};
-              return Column(
-                children: [
-                  for (final i in list.take(6))
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: IssueCard(issue: i, ownerName: names[i.assignedTo]?.name),
-                    ),
-                ],
-              );
-            },
-          ),
-          const SizedBox(height: 14),
-          _TrainingSection(outletId: outlet.id),
-          _FormalTrainingsSection(outletId: outlet.id),
-          if (!standalone && session.canFill) ...[
-            const SizedBox(height: 24),
-            const _MyTasks(),
-          ],
+          ...head,
+          for (final w in rest) band ? Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: w) : w,
         ],
       ),
     );
 
+    if (band) {
+      // Content scrolls up under the status bar; keep a band-colored strip
+      // there so the clock stays readable.
+      return Stack(
+        children: [
+          content,
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: MediaQuery.paddingOf(context).top,
+            child: AnnotatedRegion<SystemUiOverlayStyle>(
+              value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
+              child: ColoredBox(color: AppColors.primary),
+            ),
+          ),
+        ],
+      );
+    }
     if (!standalone) return SafeArea(bottom: false, child: content);
     return Scaffold(appBar: AppBar(title: TwoLineTitle(outlet.name, l10n.today)), body: content);
   }
@@ -226,7 +271,10 @@ class _ShiftList extends StatelessWidget {
                     children: [
                       Text(shiftLabel(context, r.shift), style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
                       const SizedBox(height: 2),
-                      Text(r.templateName, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                      Text(r.templateName,
+                          style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: AppColors.palette.ornate ? FontWeight.w400 : FontWeight.w600)),
                     ],
                   ),
                 ),
@@ -260,6 +308,7 @@ class _RunStatus extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(
+          color: AppColors.palette.filledChips ? AppColors.dangerSoft : null,
           border: Border.all(color: AppColors.dangerBorder),
           borderRadius: BorderRadius.circular(999),
         ),
@@ -285,14 +334,19 @@ class _RunStatus extends StatelessWidget {
   }
 }
 
-/// YUME-style Today header: seal, outlet name in the display face, "Today · 今日".
+/// Ornate Today header: seal, outlet name in the display face, "Today · 今日".
+/// [onBand]: light text on the brand band (Bandar Nelayan).
 class _BrandHeader extends StatelessWidget {
-  const _BrandHeader({required this.overline, required this.outletName});
+  const _BrandHeader({required this.overline, required this.outletName, this.onBand = false});
   final String overline;
   final String outletName;
+  final bool onBand;
 
   @override
   Widget build(BuildContext context) {
+    final p = AppColors.palette;
+    final strong = onBand ? AppColors.onPrimary : p.titleColor;
+    final muted = onBand ? AppColors.onPrimaryMuted : AppColors.textSecondary;
     return Padding(
       padding: const EdgeInsets.fromLTRB(0, 28, 0, 22),
       child: Row(
@@ -304,19 +358,22 @@ class _BrandHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(overline, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                Text(overline, style: TextStyle(fontSize: 13, color: muted)),
                 const SizedBox(height: 4),
-                Text(outletName, style: AppTheme.display(fontSize: 28, height: 1.15)),
+                Text(outletName, style: AppTheme.display(fontSize: onBand ? 26 : 28, color: strong, height: 1.15)),
                 const SizedBox(height: 4),
                 Text.rich(TextSpan(children: [
-                  TextSpan(text: context.l10n.today, style: TextStyle(fontSize: 14, color: AppColors.primary)),
-                  TextSpan(text: ' · 今日', style: AppTheme.display(fontSize: 14, color: AppColors.textSecondary)),
+                  TextSpan(
+                      text: context.l10n.today,
+                      style: TextStyle(fontSize: 14, color: onBand ? AppColors.onPrimary : AppColors.primary)),
+                  if (p.ornaments['today'] case final mark?)
+                    TextSpan(text: ' · $mark', style: AppTheme.display(fontSize: 14, color: muted)),
                 ])),
               ],
             ),
           ),
           const SizedBox(width: 12),
-          const NotificationBell(),
+          NotificationBell(onBand: onBand),
         ],
       ),
     );
@@ -336,7 +393,7 @@ class _RoundLink extends StatelessWidget {
       label: label,
       child: Material(
         color: AppColors.surface,
-        shape: CircleBorder(side: BorderSide(color: AppColors.inputBorder)),
+        shape: CircleBorder(side: BorderSide(color: AppColors.palette.featureBorder ?? AppColors.inputBorder)),
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onTap,
@@ -363,7 +420,7 @@ class _TrainingSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionTitle(l10n.training, ornament: '研修'),
+        SectionTitle(l10n.training, ornament: 'training'),
         AsyncBody(
           value: behind,
           builder: (list) {

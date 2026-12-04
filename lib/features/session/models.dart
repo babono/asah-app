@@ -52,7 +52,7 @@ class Outlet {
         'name': name,
         'brand_id': brandId,
         'area_id': areaId,
-        'brands': {'name': brandName, 'theme': brandTheme.name},
+        'brands': {'name': brandName, 'theme': brandTheme.key},
         'areas': {'name': areaName},
         'latitude': latitude,
         'longitude': longitude,

@@ -54,13 +54,22 @@ class AiReviewEntry extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 14),
       child: AppCard(
-        radius: AppColors.palette.ornate ? 14 : 16,
-        // Ornate brands mark it with a faint brand edge instead of an amber icon.
-        borderColor: AppColors.palette.ornate ? AppColors.primary.withValues(alpha: 0.4) : null,
+        radius: AppColors.palette.ornate ? AppColors.palette.cardRadius : 16,
+        // Ornate brands use their feature card instead of an amber icon.
+        color: AppColors.palette.featureCard,
+        borderColor: AppColors.palette.featureBorder,
         onTap: () => context.push(outletId == null ? '/ai-review' : '/ai-review?outlet=$outletId'),
         child: Row(
           children: [
-            IconTile(Icons.auto_awesome_outlined, tone: AppColors.palette.ornate ? Tone.primary : Tone.warning),
+            if (AppColors.palette.solidAccents)
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(10)),
+                child: Icon(Icons.auto_awesome_outlined, size: 22, color: AppColors.onPrimary),
+              )
+            else
+              IconTile(Icons.auto_awesome_outlined, tone: AppColors.palette.ornate ? Tone.primary : Tone.warning),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -68,7 +77,7 @@ class AiReviewEntry extends ConsumerWidget {
                 children: [
                   Text(
                     context.l10n.aiToReviewN(count),
-                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.palette.titleColor),
                   ),
                   Text(
                     context.l10n.aiReviewEntrySubtitle,

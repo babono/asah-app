@@ -5,15 +5,34 @@ import 'package:flutter/material.dart';
 /// managers), get [asah].
 enum BrandTheme {
   asah,
-  yume;
+  yume,
+  bandarNelayan('bandar_nelayan');
+
+  const BrandTheme([this._key]);
+  final String? _key;
+
+  /// The value in `brands.theme`.
+  String get key => _key ?? name;
 
   static BrandTheme fromKey(String? key) =>
-      values.where((t) => t.name == key).firstOrNull ?? BrandTheme.asah;
+      values.where((t) => t.key == key).firstOrNull ?? BrandTheme.asah;
 
   BrandPalette get palette => switch (this) {
         BrandTheme.asah => BrandPalette.asah,
         BrandTheme.yume => BrandPalette.yume,
+        BrandTheme.bandarNelayan => BrandPalette.bandarNelayan,
       };
+}
+
+/// Decorative line pattern of a brand.
+enum BrandPattern {
+  none,
+
+  /// YUME: seigaiha (青海波) scales behind the top of every tab, fading down.
+  seigaiha,
+
+  /// Bandar Nelayan: shuiwen (水纹) water ripples on the navy header band.
+  ripple,
 }
 
 class BrandPalette {
@@ -55,9 +74,24 @@ class BrandPalette {
     required this.photoPlaceholder,
     required this.bodyFont,
     this.displayFont,
+    this.displayWeight = FontWeight.w600,
+    this.titleTint,
     this.seal,
-    this.pattern = false,
+    this.sealDouble = false,
+    this.ornaments = const {},
+    this.ornamentTint,
+    this.pattern = BrandPattern.none,
+    this.patternOpacity = 0.16,
+    this.band = false,
+    this.bandRaised,
+    this.bandLine,
     this.pillButtons = false,
+    this.solidAccents = false,
+    this.filledChips = false,
+    this.raisedTiles = false,
+    this.cardRadius = 14,
+    this.featureCard,
+    this.featureBorder,
   });
 
   final Brightness brightness;
@@ -67,24 +101,59 @@ class BrandPalette {
   final Color info, infoSoft, warning, warningSoft, danger, dangerDark, dangerSoft, dangerBorder, belowTarget;
   final Color videoBackground, photoPlaceholder;
 
-  /// Google Fonts family for body text and controls.
+  /// Font family for body text and controls: one bundled in the app
+  /// (pubspec `fonts:`) or else a Google Fonts family fetched at runtime.
   final String bodyFont;
 
-  /// Google Fonts family for titles and big numbers; [bodyFont] when null.
+  /// Font family for titles and big numbers; [bodyFont] when null.
   final String? displayFont;
+  final FontWeight displayWeight;
+
+  /// Color of titles and big numbers when not [text] (Bandar Nelayan: navy).
+  final Color? titleTint;
+  Color get titleColor => titleTint ?? text;
 
   /// Character shown in a square seal next to the outlet name (YUME: 夢).
   final String? seal;
 
-  /// Draws the seigaiha wave pattern behind tab headers.
-  final bool pattern;
+  /// Seal in a double frame (Bandar Nelayan 渔) instead of a single line.
+  final bool sealDouble;
+
+  /// Small characters beside section titles, by section: today, checklists,
+  /// issues, training.
+  final Map<String, String> ornaments;
+  final Color? ornamentTint;
+  Color get ornamentColor => ornamentTint ?? primary;
+
+  final BrandPattern pattern;
+  final double patternOpacity;
+
+  /// Brand-colored band behind the manager Today header and its stat tiles.
+  final bool band;
+
+  /// Raised surface and hairline on the band (bell button).
+  final Color? bandRaised, bandLine;
 
   /// Fully rounded buttons instead of rounded rectangles.
   final bool pillButtons;
 
+  /// Filled brand avatars, icon tiles and nav indicator (instead of soft/outlined).
+  final bool solidAccents;
+
+  /// Late/missed chips get a soft red fill as well as the red outline.
+  final bool filledChips;
+
+  /// Stat tiles float with a soft shadow (they overlap the band).
+  final bool raisedTiles;
+
+  final double cardRadius;
+
+  /// Background and border of highlighted cards (AI photo check entry).
+  final Color? featureCard, featureBorder;
+
   bool get dark => brightness == Brightness.dark;
 
-  /// Brand ornaments on: seal, kanji beside section titles, outlined avatars.
+  /// Brand ornaments on: seal, characters beside section titles, brand avatars.
   bool get ornate => seal != null;
 
   /// Palette from the ASAH design canvas.
@@ -165,10 +234,73 @@ class BrandPalette {
     belowTarget: Color(0xFFE5674E),
     videoBackground: Color(0xFF0A0907),
     photoPlaceholder: Color(0xFF2A2519),
-    bodyFont: 'Zen Kaku Gothic New',
-    displayFont: 'Shippori Mincho',
+    bodyFont: 'ZenKakuGothicNew',
+    displayFont: 'ShipporiMincho',
     seal: '夢',
-    pattern: true,
+    ornaments: {'today': '今日', 'checklists': '点検', 'issues': '課題', 'training': '研修'},
+    pattern: BrandPattern.seigaiha,
     pillButtons: true,
+    featureCard: Color(0xFF1A1710),
+    featureBorder: Color(0xFF5A4A2C),
+  );
+
+  /// Bandar Nelayan "Navy & Bone" (藏青与骨白): a navy harbour header over a
+  /// bone-white page, water ripples on the header, cinnabar only for late.
+  static const bandarNelayan = BrandPalette(
+    brightness: Brightness.light,
+    primary: Color(0xFF14284B), // navy
+    primaryDark: Color(0xFF0E1D38),
+    primarySoft: Color(0xFFE4E9F2), // navy tint
+    onPrimary: Color(0xFFF3EEE3), // bone
+    onPrimaryMuted: Color(0xFFB8C2D6),
+    accent: Color(0xFFC9D2E2),
+    onAccent: Color(0xFF14284B),
+    hero: Color(0xFF14284B),
+    onHero: Color(0xFFF3EEE3),
+    background: Color(0xFFF3EEE3), // bone
+    surface: Color(0xFFFBF9F4), // bone card
+    surfaceSunken: Color(0xFFF7F3EA),
+    navBar: Color(0xFFFBF9F4),
+    border: Color(0xFFE2DACB),
+    divider: Color(0xFFECE5D8),
+    track: Color(0xFFE8E1D3),
+    inputBorder: Color(0xFFD6CDBB),
+    dashed: Color(0xFFB5AE9F),
+    text: Color(0xFF1B2333),
+    textStrong: Color(0xFF2A3346),
+    textSecondary: Color(0xFF4C5468), // slate
+    textMuted: Color(0xFF636A7A),
+    icon: Color(0xFF636A7A),
+    info: Color(0xFF2F5A8F),
+    infoSoft: Color(0xFFE9EDF4),
+    warning: Color(0xFF8A5A12),
+    warningSoft: Color(0xFFF8ECD6),
+    danger: Color(0xFFA82E1C), // cinnabar text
+    dangerDark: Color(0xFF8E2617),
+    dangerSoft: Color(0xFFFBEAE5),
+    dangerBorder: Color(0xFFE7B9AE),
+    belowTarget: Color(0xFFB4321F),
+    videoBackground: Color(0xFF14284B),
+    photoPlaceholder: Color(0xFFE2DACB),
+    bodyFont: 'NotoSansSC',
+    displayFont: 'NotoSerifSC',
+    displayWeight: FontWeight.w700,
+    titleTint: Color(0xFF14284B),
+    seal: '渔',
+    sealDouble: true,
+    ornaments: {'today': '今日', 'checklists': '检查', 'issues': '问题', 'training': '培训'},
+    ornamentTint: Color(0xFF636A7A),
+    pattern: BrandPattern.ripple,
+    patternOpacity: 0.14,
+    band: true,
+    bandRaised: Color(0xFF1C3460),
+    bandLine: Color(0xFF3B5079),
+    pillButtons: true,
+    solidAccents: true,
+    filledChips: true,
+    raisedTiles: true,
+    cardRadius: 12,
+    featureCard: Color(0xFFE9EDF4),
+    featureBorder: Color(0xFFC9D2E2),
   );
 }
