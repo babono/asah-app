@@ -106,14 +106,21 @@ class Avatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final letter = name.trim().isEmpty ? '?' : name.trim()[0].toUpperCase();
-    if (AppColors.palette.ornate) {
-      // Thin brand ring with the letter in the display face.
+    final p = AppColors.palette;
+    if (p.ornate) {
+      // Brand disc (solid) or thin brand ring, letter in the display face.
       return Container(
         width: size,
         height: size,
         alignment: Alignment.center,
-        decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: AppColors.primary)),
-        child: Text(letter, style: AppTheme.display(fontSize: size * 0.43, color: AppColors.primary, height: 1)),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: p.solidAccents ? AppColors.primary : null,
+          border: p.solidAccents ? null : Border.all(color: AppColors.primary),
+        ),
+        child: Text(letter,
+            style: AppTheme.display(
+                fontSize: size * 0.42, color: p.solidAccents ? AppColors.onPrimary : AppColors.primary, height: 1)),
       );
     }
     return Container(
@@ -139,13 +146,16 @@ class StatTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = AppColors.palette;
-    final fg = alert ? AppColors.danger : AppColors.text;
+    final fg = alert ? AppColors.danger : p.titleColor;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: p.ornate ? 14 : 12, vertical: 14),
       decoration: BoxDecoration(
         color: alert ? AppColors.dangerSoft : AppColors.surface,
         border: Border.all(color: alert ? AppColors.dangerBorder : AppColors.border),
-        borderRadius: BorderRadius.circular(p.ornate ? 14 : 16),
+        borderRadius: BorderRadius.circular(p.ornate ? p.cardRadius : 16),
+        boxShadow: p.raisedTiles
+            ? [BoxShadow(color: AppColors.primary.withValues(alpha: 0.10), blurRadius: 24, offset: const Offset(0, 10))]
+            : null,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

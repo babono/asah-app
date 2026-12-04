@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'brand_palette.dart';
 
-export 'brand_palette.dart' show BrandTheme, BrandPalette;
+export 'brand_palette.dart' show BrandPalette, BrandPattern, BrandTheme;
 
 /// The colors of the active brand (see [BrandPalette]). Screens read them as
 /// `AppColors.primary`; the app sets the palette from the signed-in person's

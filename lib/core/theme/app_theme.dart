@@ -12,12 +12,19 @@ class AppTheme {
   static const radiusButton = 14.0;
   static const radiusInput = 12.0;
 
+  /// Families shipped in the app (pubspec `fonts:`); others come from Google Fonts.
+  static const bundledFonts = {'ShipporiMincho', 'ZenKakuGothicNew', 'NotoSerifSC', 'NotoSansSC'};
+
+  static TextStyle font(String family, [TextStyle style = const TextStyle()]) =>
+      bundledFonts.contains(family) ? style.copyWith(fontFamily: family) : GoogleFonts.getFont(family, textStyle: style);
+
   /// Title / big-number style in the brand's display face (YUME: Shippori
   /// Mincho). Falls back to the body face for brands without one.
-  static TextStyle display({double fontSize = 21, FontWeight fontWeight = FontWeight.w600, Color? color, double? height}) {
+  static TextStyle display({double fontSize = 21, FontWeight? fontWeight, Color? color, double? height}) {
     final p = AppColors.palette;
-    final style = TextStyle(fontSize: fontSize, fontWeight: fontWeight, color: color ?? AppColors.text, height: height);
-    return GoogleFonts.getFont(p.displayFont ?? p.bodyFont, textStyle: style);
+    final style = TextStyle(
+        fontSize: fontSize, fontWeight: fontWeight ?? p.displayWeight, color: color ?? p.titleColor, height: height);
+    return font(p.displayFont ?? p.bodyFont, style);
   }
 
   /// Status bar icons readable on the palette's background.
@@ -52,12 +59,16 @@ class AppTheme {
       dialogTheme: DialogThemeData(backgroundColor: p.surface),
       bottomSheetTheme: BottomSheetThemeData(backgroundColor: p.surface, surfaceTintColor: Colors.transparent),
     );
-    final text = GoogleFonts.getTextTheme(p.bodyFont, base.textTheme).apply(
+    final text = (bundledFonts.contains(p.bodyFont)
+            ? base.textTheme.apply(fontFamily: p.bodyFont)
+            : GoogleFonts.getTextTheme(p.bodyFont, base.textTheme))
+        .apply(
       bodyColor: p.text,
       displayColor: p.text,
     );
-    TextStyle? title(TextStyle? s) =>
-        p.displayFont == null ? s : GoogleFonts.getFont(p.displayFont!, textStyle: s?.copyWith(fontWeight: FontWeight.w600));
+    TextStyle? title(TextStyle? s) => p.displayFont == null
+        ? s
+        : font(p.displayFont!, s?.copyWith(fontWeight: p.displayWeight, color: p.titleColor) ?? const TextStyle());
 
     final buttonShape = p.pillButtons
         ? const StadiumBorder()
@@ -83,8 +94,12 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         systemOverlayStyle: overlay(p),
-        titleTextStyle: GoogleFonts.getFont(p.displayFont ?? p.bodyFont,
-            fontSize: 18, fontWeight: p.displayFont == null ? FontWeight.w700 : FontWeight.w600, color: p.text),
+        titleTextStyle: font(
+            p.displayFont ?? p.bodyFont,
+            TextStyle(
+                fontSize: 18,
+                fontWeight: p.displayFont == null ? FontWeight.w700 : p.displayWeight,
+                color: p.titleColor)),
         shape: Border(bottom: BorderSide(color: p.border)),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -139,7 +154,7 @@ class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: p.navBar,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: p.primarySoft,
+        indicatorColor: p.solidAccents ? p.primary : p.primarySoft,
         elevation: 0,
         height: 68,
         labelTextStyle: WidgetStateProperty.resolveWith((states) => TextStyle(
@@ -148,15 +163,17 @@ class AppTheme {
               color: states.contains(WidgetState.selected) ? p.primary : p.textSecondary,
             )),
         iconTheme: WidgetStateProperty.resolveWith((states) => IconThemeData(
-              color: states.contains(WidgetState.selected) ? p.primary : p.textSecondary,
+              color: states.contains(WidgetState.selected)
+                  ? (p.solidAccents ? p.onPrimary : p.primary)
+                  : p.textSecondary,
             )),
       ),
       dividerTheme: DividerThemeData(color: p.divider, thickness: 1, space: 1),
       snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: p.primary),
-      // Dark brands: brand-colored action button and selected segment instead
-      // of the muddy containers Material derives from the seed.
-      floatingActionButtonTheme: p.dark
+      // Brand looks: brand-colored action button and selected segment instead
+      // of the containers Material derives from the seed (ASAH keeps those).
+      floatingActionButtonTheme: p.ornate
           ? FloatingActionButtonThemeData(
               backgroundColor: p.primary,
               foregroundColor: p.onPrimary,
@@ -164,7 +181,7 @@ class AppTheme {
               extendedTextStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
             )
           : null,
-      segmentedButtonTheme: p.dark
+      segmentedButtonTheme: p.ornate
           ? SegmentedButtonThemeData(
               style: SegmentedButton.styleFrom(
                 selectedBackgroundColor: p.primarySoft,

@@ -38,3 +38,32 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+
+  # Brand fonts, cut down to Latin plus the few CJK marks the designs use
+  # (see tool/subset_fonts.py), so they work offline from the first launch.
+  # Other characters fall back to the system font. OFL licences alongside.
+  fonts:
+    - family: ShipporiMincho
+      fonts:
+        - asset: assets/fonts/yume/ShipporiMincho-SemiBold.ttf
+          weight: 600
+    - family: ZenKakuGothicNew
+      fonts:
+        - asset: assets/fonts/yume/ZenKakuGothicNew-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/yume/ZenKakuGothicNew-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/yume/ZenKakuGothicNew-Bold.ttf
+          weight: 700
+    - family: NotoSerifSC
+      fonts:
+        - asset: assets/fonts/bandar_nelayan/NotoSerifSC-Bold.ttf
+          weight: 700
+    - family: NotoSansSC
+      fonts:
+        - asset: assets/fonts/bandar_nelayan/NotoSansSC-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/bandar_nelayan/NotoSansSC-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/bandar_nelayan/NotoSansSC-Bold.ttf
+          weight: 700

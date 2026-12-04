@@ -10,7 +10,8 @@ class SectionTitle extends StatelessWidget {
   final String title;
   final Widget? trailing;
 
-  /// Small kanji after the title for ornate brands (YUME: 点検 next to "Checklists").
+  /// Section key (today, checklists, issues, training): ornate brands put
+  /// their character after the title (YUME 点検, Bandar Nelayan 检查).
   final String? ornament;
 
   @override
@@ -26,8 +27,8 @@ class SectionTitle extends StatelessWidget {
                 ? Text(title, style: Theme.of(context).textTheme.titleMedium)
                 : Text.rich(TextSpan(children: [
                     TextSpan(text: title, style: AppTheme.display(fontSize: 21)),
-                    if (ornament != null && p.ornate)
-                      TextSpan(text: '  $ornament', style: AppTheme.display(fontSize: 13, color: AppColors.primary)),
+                    if (p.ornaments[ornament] case final mark?)
+                      TextSpan(text: '  $mark', style: AppTheme.display(fontSize: 13, color: p.ornamentColor)),
                   ])),
           ),
           ?trailing,

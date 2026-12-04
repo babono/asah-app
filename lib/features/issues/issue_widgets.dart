@@ -60,7 +60,7 @@ class IssueCard extends StatelessWidget {
     }
     return AppCard(
       onTap: () => context.push('/issues/${i.id}'),
-      radius: 16,
+      radius: AppColors.palette.ornate ? AppColors.palette.cardRadius : 16,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       // Ornate brands keep cards calm; the red due line already says it is late.
       borderColor: alert && !AppColors.palette.ornate ? AppColors.dangerBorder : AppColors.border,
@@ -80,15 +80,38 @@ class IssueCard extends StatelessWidget {
             [issueSourceLabel(context, i), outletName, if (ownerName != null) ownerName].whereType<String>().join(' · '),
             style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
           ),
-          const SizedBox(height: 2),
-          Text(
-            dueLine,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: alert ? FontWeight.w600 : FontWeight.w400,
-              color: alert ? AppColors.danger : AppColors.textSecondary,
+          if (AppColors.palette.ornate) ...[
+            // Ornate brands: a hairline, then the due line with a clock.
+            const SizedBox(height: 10),
+            const Divider(),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Icon(Icons.schedule_rounded, size: 14, color: alert ? AppColors.danger : AppColors.textSecondary),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    dueLine,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                      color: alert ? AppColors.danger : AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ),
+          ] else ...[
+            const SizedBox(height: 2),
+            Text(
+              dueLine,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: alert ? FontWeight.w600 : FontWeight.w400,
+                color: alert ? AppColors.danger : AppColors.textSecondary,
+              ),
+            ),
+          ],
         ],
       ),
     );

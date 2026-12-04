@@ -77,22 +77,27 @@ class NotificationsScreen extends ConsumerWidget {
 
 /// Bell button with an unread dot (Today header).
 class NotificationBell extends ConsumerWidget {
-  const NotificationBell({super.key});
+  const NotificationBell({super.key, this.onBand = false});
+
+  /// On the brand band: raised band color, light icon.
+  final bool onBand;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final unread = ref.watch(unreadCountProvider).value ?? 0;
-    final round = AppColors.palette.pillButtons;
+    final p = AppColors.palette;
+    final round = p.pillButtons;
+    final band = onBand && p.bandRaised != null;
     final radius = BorderRadius.circular(round ? 999 : 14);
     return Semantics(
       label: unread > 0 ? l10n.notificationsUnread(unread) : l10n.notifications,
       button: true,
       child: Material(
-        color: AppColors.surface,
+        color: band ? p.bandRaised : AppColors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: radius,
-          side: BorderSide(color: round ? AppColors.inputBorder : AppColors.border),
+          side: BorderSide(color: band ? p.bandLine! : (round ? AppColors.inputBorder : AppColors.border)),
         ),
         child: InkWell(
           borderRadius: radius,
@@ -103,7 +108,7 @@ class NotificationBell extends ConsumerWidget {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                const Icon(Icons.notifications_none_rounded, size: 22),
+                Icon(Icons.notifications_none_rounded, size: 22, color: band ? AppColors.onPrimary : null),
                 if (unread > 0)
                   Positioned(
                     top: 9,
@@ -114,7 +119,7 @@ class NotificationBell extends ConsumerWidget {
                       decoration: BoxDecoration(
                         color: AppColors.belowTarget,
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.surface, width: 2),
+                        border: Border.all(color: band ? p.bandRaised! : AppColors.surface, width: 2),
                       ),
                     ),
                   ),

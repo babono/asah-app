@@ -20,6 +20,6 @@ final brandThemeProvider = Provider<BrandTheme>((ref) {
   if (session == null) return BrandTheme.fromKey(store.getString(key));
   final outletId = session.profile.outletId;
   final theme = outletId == null ? BrandTheme.asah : session.outlets[outletId]?.brandTheme ?? BrandTheme.asah;
-  if (store.getString(key) != theme.name) unawaited(store.setString(key, theme.name));
+  if (store.getString(key) != theme.key) unawaited(store.setString(key, theme.key));
   return theme;
 });
