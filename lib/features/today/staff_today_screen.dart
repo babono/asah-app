@@ -60,7 +60,7 @@ class StaffTodayScreen extends ConsumerWidget {
                 trailing: runs.maybeWhen(
                   data: (list) => Text(
                     l10n.doneOfTotal(list.where((r) => r.isSubmitted).length, list.length),
-                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
                   ),
                   orElse: () => null,
                 ),
@@ -149,12 +149,12 @@ class MentorCard extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(l10n.yourMentor,
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
                 const SizedBox(height: 2),
                 Text(ms.mentorName ?? '', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text(l10n.weeklyCheckinWithMentor,
-                    style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                    style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
               ],
             ),
           ),

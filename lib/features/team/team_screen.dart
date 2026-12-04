@@ -61,13 +61,13 @@ class TeamScreen extends ConsumerWidget {
                 borderColor: AppColors.infoSoft,
                 child: Row(
                   children: [
-                    const Icon(Icons.fact_check_outlined, color: AppColors.info),
+                    Icon(Icons.fact_check_outlined, color: AppColors.info),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(l10n.signoffsToSpotCheck(unchecked.length),
-                          style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.info)),
+                          style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.info)),
                     ),
-                    const Icon(Icons.chevron_right_rounded, color: AppColors.info),
+                    Icon(Icons.chevron_right_rounded, color: AppColors.info),
                   ],
                 ),
               ),
@@ -128,7 +128,7 @@ class _PersonTile extends StatelessWidget {
                     if (mentor != null) l10n.mentorName(mentor!),
                     if (trainees > 0) l10n.mentorsN(trainees),
                   ].whereType<String>().join(' · '),
-                  style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                  style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                 ),
                 if (summary != null && summary!.assigned > 0) ...[
                   const SizedBox(height: 8),

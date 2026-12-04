@@ -120,7 +120,7 @@ class AuditsScreen extends ConsumerWidget {
                                             r.isSubmitted
                                                 ? l10n.auditScore(Fmt.pct(r.compliancePct), Fmt.day(r.submittedAt!))
                                                 : l10n.inProgressSince(Fmt.day(r.shiftDate)),
-                                            style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                                            style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                                           ),
                                         ],
                                       ),

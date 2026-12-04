@@ -88,11 +88,21 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         final selected = ref.watch(homeTabProvider);
         final index = selected == null ? 0 : tabs.indexOf(selected).clamp(0, tabs.length - 1);
         return Scaffold(
-          body: IndexedStack(index: index, children: [for (final t in tabs) _page(t)]),
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: index,
-            onDestinationSelected: (i) => ref.read(homeTabProvider.notifier).select(tabs[i]),
-            destinations: [for (final t in tabs) _destination(t, l10n)],
+          body: Stack(
+            children: [
+              const BrandBackdrop(),
+              IndexedStack(index: index, children: [for (final t in tabs) _page(t)]),
+            ],
+          ),
+          bottomNavigationBar: DecoratedBox(
+            decoration: BoxDecoration(
+              border: AppColors.palette.dark ? Border(top: BorderSide(color: AppColors.border)) : null,
+            ),
+            child: NavigationBar(
+              selectedIndex: index,
+              onDestinationSelected: (i) => ref.read(homeTabProvider.notifier).select(tabs[i]),
+              destinations: [for (final t in tabs) _destination(t, l10n)],
+            ),
           ),
         );
       },
@@ -168,7 +178,7 @@ class _NoAccessScreen extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Icon(Icons.lock_outline, size: 48, color: AppColors.textSecondary),
+              Icon(Icons.lock_outline, size: 48, color: AppColors.textSecondary),
               const SizedBox(height: 16),
               Text(l10n.accountNotReady, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 8),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
 
 enum Tone { primary, warning, danger, info, neutral, accent }
 
@@ -55,13 +56,13 @@ class ProgressBar extends StatelessWidget {
   const ProgressBar({
     super.key,
     required this.value,
-    this.color = AppColors.primary,
-    this.background = AppColors.track,
+    this.color,
+    this.background,
     this.height = 6,
   });
   final double value;
-  final Color color;
-  final Color background;
+  final Color? color;
+  final Color? background;
   final double height;
 
   @override
@@ -71,8 +72,8 @@ class ProgressBar extends StatelessWidget {
       child: LinearProgressIndicator(
         value: value.clamp(0, 1).toDouble(),
         minHeight: height,
-        color: color,
-        backgroundColor: background,
+        color: color ?? AppColors.primary,
+        backgroundColor: background ?? AppColors.track,
       ),
     );
   }
@@ -105,6 +106,16 @@ class Avatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final letter = name.trim().isEmpty ? '?' : name.trim()[0].toUpperCase();
+    if (AppColors.palette.ornate) {
+      // Thin brand ring with the letter in the display face.
+      return Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: AppColors.primary)),
+        child: Text(letter, style: AppTheme.display(fontSize: size * 0.43, color: AppColors.primary, height: 1)),
+      );
+    }
     return Container(
       width: size,
       height: size,
@@ -117,31 +128,49 @@ class Avatar extends StatelessWidget {
 
 /// A stat tile ("9/12 Checklists done").
 class StatTile extends StatelessWidget {
-  const StatTile({super.key, required this.value, required this.label, this.alert = false});
+  const StatTile({super.key, required this.value, required this.label, this.alert = false, this.icon});
   final String value;
   final String label;
   final bool alert;
 
+  /// Small icon above the number (manager Today).
+  final IconData? icon;
+
   @override
   Widget build(BuildContext context) {
+    final p = AppColors.palette;
+    final fg = alert ? AppColors.danger : AppColors.text;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      padding: EdgeInsets.symmetric(horizontal: p.ornate ? 14 : 12, vertical: 14),
       decoration: BoxDecoration(
         color: alert ? AppColors.dangerSoft : AppColors.surface,
         border: Border.all(color: alert ? AppColors.dangerBorder : AppColors.border),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(p.ornate ? 14 : 16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (icon != null) ...[
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                color: alert ? AppColors.dangerBorder.withValues(alpha: 0.35) : AppColors.primarySoft,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(icon, size: 19, color: alert ? AppColors.danger : AppColors.primary),
+            ),
+            const SizedBox(height: 10),
+          ],
           Text(value,
-              style: TextStyle(
-                  fontSize: 24, fontWeight: FontWeight.w800, color: alert ? AppColors.danger : AppColors.text)),
-          const SizedBox(height: 4),
+              style: p.displayFont != null
+                  ? AppTheme.display(fontSize: 30, color: fg, height: 1)
+                  : TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: fg)),
+          SizedBox(height: p.ornate ? 8 : 4),
           Text(label,
               style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
+                  fontSize: p.ornate ? 13 : 12,
+                  fontWeight: alert ? FontWeight.w700 : (p.ornate ? FontWeight.w500 : FontWeight.w600),
                   color: alert ? AppColors.dangerDark : AppColors.textSecondary)),
         ],
       ),

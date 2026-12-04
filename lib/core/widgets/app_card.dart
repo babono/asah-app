@@ -10,8 +10,8 @@ class AppCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(16),
     this.onTap,
-    this.color = AppColors.surface,
-    this.borderColor = AppColors.border,
+    this.color,
+    this.borderColor,
     this.borderWidth = 1,
     this.radius = AppTheme.radiusCard,
   });
@@ -19,8 +19,8 @@ class AppCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
   final VoidCallback? onTap;
-  final Color color;
-  final Color borderColor;
+  final Color? color;
+  final Color? borderColor;
   final double borderWidth;
   final double radius;
 
@@ -28,10 +28,10 @@ class AppCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radius),
-      side: BorderSide(color: borderColor, width: borderWidth),
+      side: BorderSide(color: borderColor ?? AppColors.border, width: borderWidth),
     );
     return Material(
-      color: color,
+      color: color ?? AppColors.surface,
       shape: shape,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -76,7 +76,7 @@ class KeyValueRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: const TextStyle(fontSize: 14, color: AppColors.textSecondary)),
+          Text(label, style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
           const SizedBox(width: 16),
           Expanded(
             child: Text(

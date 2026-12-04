@@ -67,7 +67,7 @@ class FormalTrainingTile extends ConsumerWidget {
                       l10n.minutesShort(t.durationMinutes),
                       if (showPeople) l10n.mentorWithTrainee(t.mentorName ?? '', t.traineeName ?? ''),
                     ].join(' · '),
-                    style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                    style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                   ),
                 ],
               ),
@@ -237,7 +237,7 @@ class _RequestFormalTrainingScreenState extends ConsumerState<RequestFormalTrain
           ),
           if (inPast) ...[
             const SizedBox(height: 8),
-            Text(l10n.pickFutureTime, style: const TextStyle(fontSize: 13, color: AppColors.danger)),
+            Text(l10n.pickFutureTime, style: TextStyle(fontSize: 13, color: AppColors.danger)),
           ],
           const SizedBox(height: 16),
           TextField(
@@ -439,7 +439,7 @@ class _Fact extends StatelessWidget {
           Icon(icon, size: 18, color: AppColors.textSecondary),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(text, style: const TextStyle(fontSize: 14, color: AppColors.textStrong)),
+            child: Text(text, style: TextStyle(fontSize: 14, color: AppColors.textStrong)),
           ),
         ],
       ),

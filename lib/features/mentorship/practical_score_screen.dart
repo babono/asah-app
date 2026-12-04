@@ -93,7 +93,7 @@ class _PracticalScoreScreenState extends ConsumerState<PracticalScoreScreen> {
                       children: [
                         Expanded(child: Text(l10n.rubric, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700))),
                         Text(l10n.passedOf(passCount, rubric.length),
-                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
+                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -109,7 +109,7 @@ class _PracticalScoreScreenState extends ConsumerState<PracticalScoreScreen> {
                                 children: [
                                   Text(c.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
                                   if (c.description != null)
-                                    Text(c.description!, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                                    Text(c.description!, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                                 ],
                               ),
                             ),

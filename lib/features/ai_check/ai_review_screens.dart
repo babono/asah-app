@@ -54,11 +54,13 @@ class AiReviewEntry extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 14),
       child: AppCard(
-        radius: 16,
+        radius: AppColors.palette.ornate ? 14 : 16,
+        // Ornate brands mark it with a faint brand edge instead of an amber icon.
+        borderColor: AppColors.palette.ornate ? AppColors.primary.withValues(alpha: 0.4) : null,
         onTap: () => context.push(outletId == null ? '/ai-review' : '/ai-review?outlet=$outletId'),
         child: Row(
           children: [
-            const IconTile(Icons.auto_awesome_outlined, tone: Tone.warning),
+            IconTile(Icons.auto_awesome_outlined, tone: AppColors.palette.ornate ? Tone.primary : Tone.warning),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -70,12 +72,12 @@ class AiReviewEntry extends ConsumerWidget {
                   ),
                   Text(
                     context.l10n.aiReviewEntrySubtitle,
-                    style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                    style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+            Icon(Icons.chevron_right, color: AppColors.palette.ornate ? AppColors.primary : AppColors.textSecondary),
           ],
         ),
       ),
@@ -190,7 +192,7 @@ class AiCheckCard extends StatelessWidget {
                 Text(c.itemLabel ?? '', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 Text(
                   [outletName, c.templateName, Fmt.dayTime(c.createdAt)].whereType<String>().join(' · '),
-                  style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                  style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
                 ),
                 const SizedBox(height: 6),
                 Wrap(
@@ -209,7 +211,7 @@ class AiCheckCard extends StatelessWidget {
                     summary,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 13, color: AppColors.textStrong),
+                    style: TextStyle(fontSize: 13, color: AppColors.textStrong),
                   ),
                 ],
               ],
@@ -276,7 +278,7 @@ class _AiCheckDetailScreenState extends ConsumerState<AiCheckDetailScreen> {
             children: [
               Text(
                 [outlet, c.templateName, Fmt.dayTime(c.createdAt)].whereType<String>().join(' · '),
-                style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
               ),
               const SizedBox(height: 8),
               Wrap(
@@ -349,7 +351,7 @@ class _AiCheckDetailScreenState extends ConsumerState<AiCheckDetailScreen> {
                       if (c.reviewedAt != null)
                         Text(
                           l10n.aiReviewedAt(Fmt.dayTime(c.reviewedAt!)),
-                          style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                          style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                         ),
                       if (c.reviewNote != null && c.reviewNote!.isNotEmpty) ...[
                         const SizedBox(height: 6),
@@ -363,7 +365,7 @@ class _AiCheckDetailScreenState extends ConsumerState<AiCheckDetailScreen> {
               else if (c.isDone) ...[
                 SectionTitle(l10n.aiIsItClean),
                 if (c.hasAiIssue) ...[
-                  Text(l10n.aiCleanClosesIssue, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                  Text(l10n.aiCleanClosesIssue, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                   const SizedBox(height: 10),
                 ],
                 Row(
@@ -423,7 +425,7 @@ class _Findings extends StatelessWidget {
                     children: [
                       Text(f.criterion, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                       if (f.note.isNotEmpty)
-                        Text(f.note, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                        Text(f.note, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                     ],
                   ),
                 ),

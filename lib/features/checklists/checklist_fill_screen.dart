@@ -280,12 +280,12 @@ class _FillFormState extends ConsumerState<_FillForm> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.location_on_outlined, size: 14, color: AppColors.textSecondary),
+                Icon(Icons.location_on_outlined, size: 14, color: AppColors.textSecondary),
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(
                     l10n.timeLocationAdded(outletName),
-                    style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                    style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -295,10 +295,10 @@ class _FillFormState extends ConsumerState<_FillForm> {
             FilledButton(
               onPressed: _submitting || locked ? null : _submit,
               child: _submitting
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 22,
                       height: 22,
-                      child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
+                      child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.primary),
                     )
                   : Text(_issueCount > 0 ? l10n.submitRaisesIssues(_issueCount) : l10n.submit),
             ),
@@ -338,7 +338,7 @@ class _FillFormState extends ConsumerState<_FillForm> {
           ),
           if (item.helpText != null) ...[
             const SizedBox(height: 4),
-            Text(item.helpText!, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+            Text(item.helpText!, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
           ],
           if (item.hasPhotoAreas) ...[const SizedBox(height: 8), _PhotoAreas(areas: item.photoAreas)],
           const SizedBox(height: 12),
@@ -352,7 +352,7 @@ class _FillFormState extends ConsumerState<_FillForm> {
             const SizedBox(height: 10),
             Text(
               item.answerType == AnswerType.number ? l10n.outOfRangeRaisesIssue : l10n.raisesIssue,
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.danger),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.danger),
             ),
           ],
         ],
@@ -407,7 +407,7 @@ class _FillFormState extends ConsumerState<_FillForm> {
             enabledBorder: fails
                 ? OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: AppColors.danger, width: 1.5),
+                    borderSide: BorderSide(color: AppColors.danger, width: 1.5),
                   )
                 : null,
           ),
@@ -421,7 +421,7 @@ class _FillFormState extends ConsumerState<_FillForm> {
               SizedBox(width: 140, child: field),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(range, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                child: Text(range, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
               ),
             ],
           ),
@@ -472,7 +472,7 @@ class _FillFormState extends ConsumerState<_FillForm> {
         children: [
           const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
           const SizedBox(width: 8),
-          Text(l10n.aiCheckingPhotos, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+          Text(l10n.aiCheckingPhotos, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
         ],
       );
     } else if (c.result!.missing.isNotEmpty) {
@@ -508,13 +508,13 @@ class _PhotoAreas extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Padding(
-                  padding: EdgeInsets.only(top: 2),
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
                   child: Icon(Icons.photo_camera_outlined, size: 16, color: AppColors.textSecondary),
                 ),
                 const SizedBox(width: 6),
                 Expanded(
-                  child: Text(a.label, style: const TextStyle(fontSize: 13, color: AppColors.textStrong)),
+                  child: Text(a.label, style: TextStyle(fontSize: 13, color: AppColors.textStrong)),
                 ),
               ],
             ),
@@ -553,7 +553,7 @@ class _TakePhotoButton extends StatelessWidget {
       color: AppColors.surfaceSunken,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: AppColors.dashed, width: 1.5),
+        side: BorderSide(color: AppColors.dashed, width: 1.5),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
@@ -564,27 +564,27 @@ class _TakePhotoButton extends StatelessWidget {
               ? Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.photo_camera_outlined, color: AppColors.primary, size: 22),
+                    Icon(Icons.photo_camera_outlined, color: AppColors.primary, size: 22),
                     const SizedBox(width: 8),
                     Text(
                       label,
-                      style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.primary),
+                      style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.primary),
                     ),
                   ],
                 )
               : Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.photo_camera_outlined, color: AppColors.primary, size: 28),
+                    Icon(Icons.photo_camera_outlined, color: AppColors.primary, size: 28),
                     const SizedBox(height: 6),
                     Text(
                       label,
-                      style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.primary),
+                      style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.primary),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       context.l10n.inAppCameraOnly,
-                      style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                      style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
                     ),
                   ],
                 ),

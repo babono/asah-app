@@ -252,11 +252,11 @@ class SignoffsScreen extends ConsumerWidget {
                       const SizedBox(height: 4),
                       Text(
                         l10n.scoredByOn(staff[s.submission.scoredBy]?.fullName ?? '', Fmt.dayTime(s.submission.scoredAt ?? s.submission.submittedAt)),
-                        style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                        style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                       ),
                       const SizedBox(height: 10),
                       if (s.checked)
-                        Text(l10n.spotChecked, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.primary))
+                        Text(l10n.spotChecked, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.primary))
                       else if (s.submission.scoredBy != session.profile.id)
                         Row(
                           children: [

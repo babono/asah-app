@@ -37,9 +37,9 @@ class ErrorState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline, size: 36, color: AppColors.danger),
+            Icon(Icons.error_outline, size: 36, color: AppColors.danger),
             const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textSecondary)),
+            Text(message, textAlign: TextAlign.center, style: TextStyle(color: AppColors.textSecondary)),
             if (onRetry != null) ...[
               const SizedBox(height: 16),
               SizedBox(
@@ -70,7 +70,7 @@ class EmptyState extends StatelessWidget {
           Icon(icon, color: AppColors.textSecondary, size: 22),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(message, style: const TextStyle(fontSize: 13, height: 1.45, color: AppColors.textStrong)),
+            child: Text(message, style: TextStyle(fontSize: 13, height: 1.45, color: AppColors.textStrong)),
           ),
         ],
       ),

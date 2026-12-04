@@ -162,7 +162,7 @@ class _TraineeCard extends StatelessWidget {
                     Text(mentorship.traineeName ?? '', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                     Text(
                       [mentorship.traineePosition, l10n.dayN(mentorship.traineeDay)].whereType<String>().join(' · '),
-                      style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                      style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                     ),
                   ],
                 ),
@@ -176,10 +176,10 @@ class _TraineeCard extends StatelessWidget {
           if (s?.failedQuizTwice ?? false)
             Row(
               children: [
-                const Icon(Icons.warning_amber_rounded, size: 16, color: AppColors.danger),
+                Icon(Icons.warning_amber_rounded, size: 16, color: AppColors.danger),
                 const SizedBox(width: 6),
                 Text(l10n.failedQuizTwice,
-                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.danger)),
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.danger)),
               ],
             )
           else
@@ -187,7 +187,7 @@ class _TraineeCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(l10n.pathPct(((s?.progress ?? 0) * 100).round()),
-                    style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                    style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                 Text(
                   s?.overdue != null && s!.overdue > 0
                       ? l10n.modulesOverdue(s.overdue)
@@ -226,11 +226,11 @@ class _TodoTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-                Text(subtitle, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                Text(subtitle, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
               ],
             ),
           ),
-          const Icon(Icons.chevron_right_rounded, color: AppColors.icon),
+          Icon(Icons.chevron_right_rounded, color: AppColors.icon),
         ],
       ),
     );
@@ -252,9 +252,9 @@ class _MyRatingNote extends ConsumerWidget {
       decoration: BoxDecoration(color: AppColors.track, borderRadius: BorderRadius.circular(16)),
       child: Row(
         children: [
-          const Icon(Icons.star_outline_rounded, color: AppColors.textStrong),
+          Icon(Icons.star_outline_rounded, color: AppColors.textStrong),
           const SizedBox(width: 10),
-          Expanded(child: Text(text, style: const TextStyle(fontSize: 13, height: 1.45, color: AppColors.textStrong))),
+          Expanded(child: Text(text, style: TextStyle(fontSize: 13, height: 1.45, color: AppColors.textStrong))),
         ],
       ),
     );

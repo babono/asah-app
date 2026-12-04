@@ -62,8 +62,9 @@ class IssueCard extends StatelessWidget {
       onTap: () => context.push('/issues/${i.id}'),
       radius: 16,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      borderColor: alert ? AppColors.dangerBorder : AppColors.border,
-      borderWidth: alert ? 1.5 : 1,
+      // Ornate brands keep cards calm; the red due line already says it is late.
+      borderColor: alert && !AppColors.palette.ornate ? AppColors.dangerBorder : AppColors.border,
+      borderWidth: alert && !AppColors.palette.ornate ? 1.5 : 1,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -77,7 +78,7 @@ class IssueCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             [issueSourceLabel(context, i), outletName, if (ownerName != null) ownerName].whereType<String>().join(' · '),
-            style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+            style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
           ),
           const SizedBox(height: 2),
           Text(

@@ -156,7 +156,7 @@ class _ResponseCard extends StatelessWidget {
           if (failed) ...[
             const SizedBox(height: 6),
             Text(l10n.failedRaisedIssue,
-                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.danger)),
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.danger)),
           ],
           for (final m in r?.photoMediaIds ?? const <String>[]) ...[
             const SizedBox(height: 10),

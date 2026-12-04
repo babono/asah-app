@@ -4,18 +4,20 @@ import '../../core/theme/app_colors.dart';
 
 /// The ASAH mark: an "A" on an amber tile, and the wordmark.
 class AsahMark extends StatelessWidget {
-  const AsahMark({super.key, this.size = 44, this.background = AppColors.accent, this.foreground = AppColors.primary});
+  const AsahMark({super.key, this.size = 44, this.background, this.foreground});
   final double size;
-  final Color background;
-  final Color foreground;
+
+  /// The mark keeps the ASAH colors whatever brand is active.
+  final Color? background;
+  final Color? foreground;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(size * 0.28)),
-      child: CustomPaint(painter: _APainter(foreground)),
+      decoration: BoxDecoration(color: background ?? BrandPalette.asah.accent, borderRadius: BorderRadius.circular(size * 0.28)),
+      child: CustomPaint(painter: _APainter(foreground ?? BrandPalette.asah.primary)),
     );
   }
 }

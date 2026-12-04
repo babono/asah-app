@@ -101,7 +101,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                           style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                     ),
                     Text(l10n.questionOf(_index + 1, qs.length),
-                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -227,7 +227,7 @@ class _ResultView extends StatelessWidget {
             Text(
               result.passed ? l10n.quizPassedMessage : l10n.quizFailedMessage(passMark ?? 0),
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 15, height: 1.45, color: AppColors.textStrong),
+              style: TextStyle(fontSize: 15, height: 1.45, color: AppColors.textStrong),
             ),
           ],
         ),

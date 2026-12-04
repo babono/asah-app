@@ -37,7 +37,7 @@ class AssignmentTile extends StatelessWidget {
                   [a.category, if (a.estimatedMinutes != null) context.l10n.minutesShort(a.estimatedMinutes!)]
                       .where((s) => s.isNotEmpty)
                       .join(' · '),
-                  style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                  style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                 ),
                 if (!a.isCompleted && a.blocksTotal > 0) ...[
                   const SizedBox(height: 8),
