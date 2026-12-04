@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
@@ -11,57 +12,87 @@ class AppTheme {
   static const radiusButton = 14.0;
   static const radiusInput = 12.0;
 
-  static ThemeData light() {
+  /// Title / big-number style in the brand's display face (YUME: Shippori
+  /// Mincho). Falls back to the body face for brands without one.
+  static TextStyle display({double fontSize = 21, FontWeight fontWeight = FontWeight.w600, Color? color, double? height}) {
+    final p = AppColors.palette;
+    final style = TextStyle(fontSize: fontSize, fontWeight: fontWeight, color: color ?? AppColors.text, height: height);
+    return GoogleFonts.getFont(p.displayFont ?? p.bodyFont, textStyle: style);
+  }
+
+  /// Status bar icons readable on the palette's background.
+  static SystemUiOverlayStyle overlay(BrandPalette p) => p.dark
+      ? SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent)
+      : SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent);
+
+  /// The ASAH theme (sign-in, HQ, area managers).
+  static ThemeData light() => of(BrandPalette.asah);
+
+  /// The theme of [p], the palette [AppColors] is using.
+  static ThemeData of(BrandPalette p) {
     final base = ThemeData(
       useMaterial3: true,
+      brightness: p.brightness,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.primary,
-        primary: AppColors.primary,
-        onPrimary: Colors.white,
-        secondary: AppColors.accent,
-        onSecondary: AppColors.onAccent,
-        surface: AppColors.surface,
-        onSurface: AppColors.text,
-        error: AppColors.danger,
+        seedColor: p.primary,
+        brightness: p.brightness,
+        primary: p.primary,
+        onPrimary: p.onPrimary,
+        secondary: p.accent,
+        onSecondary: p.onAccent,
+        surface: p.surface,
+        onSurface: p.text,
+        onSurfaceVariant: p.textSecondary,
+        outline: p.inputBorder,
+        outlineVariant: p.border,
+        error: p.danger,
       ),
-      scaffoldBackgroundColor: AppColors.background,
+      scaffoldBackgroundColor: p.background,
+      canvasColor: p.background,
+      dialogTheme: DialogThemeData(backgroundColor: p.surface),
+      bottomSheetTheme: BottomSheetThemeData(backgroundColor: p.surface, surfaceTintColor: Colors.transparent),
     );
-    final text = GoogleFonts.plusJakartaSansTextTheme(base.textTheme).apply(
-      bodyColor: AppColors.text,
-      displayColor: AppColors.text,
+    final text = GoogleFonts.getTextTheme(p.bodyFont, base.textTheme).apply(
+      bodyColor: p.text,
+      displayColor: p.text,
     );
+    TextStyle? title(TextStyle? s) =>
+        p.displayFont == null ? s : GoogleFonts.getFont(p.displayFont!, textStyle: s?.copyWith(fontWeight: FontWeight.w600));
 
-    final buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusButton));
+    final buttonShape = p.pillButtons
+        ? const StadiumBorder()
+        : RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusButton));
     const buttonText = TextStyle(fontSize: 16, fontWeight: FontWeight.w700);
 
     return base.copyWith(
       textTheme: text.copyWith(
-        headlineMedium: text.headlineMedium?.copyWith(fontSize: 24, fontWeight: FontWeight.w800),
-        titleLarge: text.titleLarge?.copyWith(fontSize: 18, fontWeight: FontWeight.w700),
+        headlineMedium: title(text.headlineMedium?.copyWith(fontSize: 24, fontWeight: FontWeight.w800)),
+        titleLarge: title(text.titleLarge?.copyWith(fontSize: 18, fontWeight: FontWeight.w700)),
         titleMedium: text.titleMedium?.copyWith(fontSize: 17, fontWeight: FontWeight.w700),
         titleSmall: text.titleSmall?.copyWith(fontSize: 15, fontWeight: FontWeight.w700),
         bodyLarge: text.bodyLarge?.copyWith(fontSize: 16),
         bodyMedium: text.bodyMedium?.copyWith(fontSize: 14),
-        bodySmall: text.bodySmall?.copyWith(fontSize: 13, color: AppColors.textSecondary),
+        bodySmall: text.bodySmall?.copyWith(fontSize: 13, color: p.textSecondary),
         labelSmall: text.labelSmall?.copyWith(fontSize: 12, fontWeight: FontWeight.w700),
       ),
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.surface,
-        foregroundColor: AppColors.text,
+        backgroundColor: p.surface,
+        foregroundColor: p.text,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: GoogleFonts.plusJakartaSans(
-            fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.text),
-        shape: const Border(bottom: BorderSide(color: AppColors.border)),
+        systemOverlayStyle: overlay(p),
+        titleTextStyle: GoogleFonts.getFont(p.displayFont ?? p.bodyFont,
+            fontSize: 18, fontWeight: p.displayFont == null ? FontWeight.w700 : FontWeight.w600, color: p.text),
+        shape: Border(bottom: BorderSide(color: p.border)),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
-          disabledBackgroundColor: AppColors.track,
-          disabledForegroundColor: AppColors.textMuted,
+          backgroundColor: p.primary,
+          foregroundColor: p.onPrimary,
+          disabledBackgroundColor: p.track,
+          disabledForegroundColor: p.textMuted,
           minimumSize: const Size.fromHeight(52),
           shape: buttonShape,
           textStyle: buttonText,
@@ -69,61 +100,83 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.text,
+          foregroundColor: p.pillButtons ? p.primary : p.text,
           minimumSize: const Size.fromHeight(52),
-          side: const BorderSide(color: AppColors.inputBorder, width: 1.5),
+          side: BorderSide(color: p.pillButtons ? p.primary : p.inputBorder, width: p.pillButtons ? 1 : 1.5),
           shape: buttonShape,
           textStyle: buttonText,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.primary,
+          foregroundColor: p.primary,
           textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surface,
+        fillColor: p.surface,
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        hintStyle: TextStyle(color: p.textMuted),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusInput),
-          borderSide: const BorderSide(color: AppColors.inputBorder, width: 1.5),
+          borderSide: BorderSide(color: p.inputBorder, width: 1.5),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusInput),
-          borderSide: const BorderSide(color: AppColors.inputBorder, width: 1.5),
+          borderSide: BorderSide(color: p.inputBorder, width: 1.5),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusInput),
-          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+          borderSide: BorderSide(color: p.primary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusInput),
-          borderSide: const BorderSide(color: AppColors.danger, width: 1.5),
+          borderSide: BorderSide(color: p.danger, width: 1.5),
         ),
-        labelStyle: const TextStyle(color: AppColors.textStrong, fontWeight: FontWeight.w600),
+        labelStyle: TextStyle(color: p.textStrong, fontWeight: FontWeight.w600),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: p.navBar,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: AppColors.primarySoft,
+        indicatorColor: p.primarySoft,
         elevation: 0,
         height: 68,
         labelTextStyle: WidgetStateProperty.resolveWith((states) => TextStyle(
               fontSize: 12,
               fontWeight: states.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w600,
-              color: states.contains(WidgetState.selected) ? AppColors.primary : AppColors.textSecondary,
+              color: states.contains(WidgetState.selected) ? p.primary : p.textSecondary,
             )),
         iconTheme: WidgetStateProperty.resolveWith((states) => IconThemeData(
-              color: states.contains(WidgetState.selected) ? AppColors.primary : AppColors.textSecondary,
+              color: states.contains(WidgetState.selected) ? p.primary : p.textSecondary,
             )),
       ),
-      dividerTheme: const DividerThemeData(color: AppColors.divider, thickness: 1, space: 1),
+      dividerTheme: DividerThemeData(color: p.divider, thickness: 1, space: 1),
       snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: p.primary),
+      // Dark brands: brand-colored action button and selected segment instead
+      // of the muddy containers Material derives from the seed.
+      floatingActionButtonTheme: p.dark
+          ? FloatingActionButtonThemeData(
+              backgroundColor: p.primary,
+              foregroundColor: p.onPrimary,
+              shape: p.pillButtons ? const StadiumBorder() : null,
+              extendedTextStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+            )
+          : null,
+      segmentedButtonTheme: p.dark
+          ? SegmentedButtonThemeData(
+              style: SegmentedButton.styleFrom(
+                selectedBackgroundColor: p.primarySoft,
+                selectedForegroundColor: p.primary,
+                foregroundColor: p.textSecondary,
+                side: BorderSide(color: p.inputBorder),
+              ),
+            )
+          : null,
       chipTheme: base.chipTheme.copyWith(
-        side: const BorderSide(color: AppColors.inputBorder, width: 1.5),
-        selectedColor: AppColors.primarySoft,
+        side: BorderSide(color: p.inputBorder, width: 1.5),
+        selectedColor: p.primarySoft,
         shape: const StadiumBorder(),
       ),
     );

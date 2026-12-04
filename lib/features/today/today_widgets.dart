@@ -78,7 +78,7 @@ class TaskCard extends ConsumerWidget {
                 children: [
                   Text(run.templateName, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
-                  Text(subtitle, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                  Text(subtitle, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                 ],
               ),
             ),
@@ -104,7 +104,7 @@ class TaskCard extends ConsumerWidget {
                   children: [
                     Text(run.templateName, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 4),
-                    Text(subtitle, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                    Text(subtitle, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                   ],
                 ),
               ),
@@ -148,11 +148,11 @@ class SyncBanner extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
           child: Row(
             children: [
-              const Icon(Icons.error_outline, color: AppColors.danger, size: 20),
+              Icon(Icons.error_outline, color: AppColors.danger, size: 20),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(l10n.syncFailed(job.label, job.error ?? ''),
-                    style: const TextStyle(fontSize: 13, color: AppColors.dangerDark)),
+                    style: TextStyle(fontSize: 13, color: AppColors.dangerDark)),
               ),
               TextButton(
                 onPressed: () => ref.read(syncProvider.notifier).discard(job.id),

@@ -75,7 +75,7 @@ class LearnScreen extends ConsumerWidget {
                   const SizedBox(height: 24),
                   SectionTitle(g.$1,
                       trailing: Text('${g.$2.where((a) => a.isCompleted).length}/${g.$2.length}',
-                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textSecondary))),
+                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textSecondary))),
                   for (final a in g.$2)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 10),
@@ -108,7 +108,7 @@ class PathProgressCard extends StatelessWidget {
     final l10n = context.l10n;
     final pct = total == 0 ? 0 : (done * 100 / total).round();
     return Material(
-      color: AppColors.primary,
+      color: AppColors.hero,
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
@@ -122,14 +122,14 @@ class PathProgressCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(title.toUpperCase(),
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 0.7, color: AppColors.onPrimaryMuted)),
                   ),
-                  Text('$pct%', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.accent)),
+                  Text('$pct%', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.accent)),
                 ],
               ),
               const SizedBox(height: 14),
-              ProgressBar(value: total == 0 ? 0 : done / total, color: AppColors.accent, background: Colors.white24),
+              ProgressBar(value: total == 0 ? 0 : done / total, color: AppColors.accent, background: AppColors.onHero.withValues(alpha: 0.18)),
               const SizedBox(height: 14),
               if (next != null)
                 Row(
@@ -137,8 +137,8 @@ class PathProgressCard extends StatelessWidget {
                     Container(
                       width: 44,
                       height: 44,
-                      decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                      child: const Icon(Icons.play_arrow_rounded, color: AppColors.primary),
+                      decoration: BoxDecoration(color: AppColors.onHero, shape: BoxShape.circle),
+                      child: Icon(Icons.play_arrow_rounded, color: AppColors.hero),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -149,11 +149,11 @@ class PathProgressCard extends StatelessWidget {
                             next!.pathSort != null && total > 0
                                 ? l10n.upNextModuleOf((next!.pathSort ?? 0).clamp(1, total), total)
                                 : l10n.upNext,
-                            style: const TextStyle(fontSize: 12, color: AppColors.onPrimaryMuted),
+                            style: TextStyle(fontSize: 12, color: AppColors.onPrimaryMuted),
                           ),
                           const SizedBox(height: 2),
                           Text(next!.title,
-                              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
+                              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.onHero)),
                         ],
                       ),
                     ),
@@ -161,7 +161,7 @@ class PathProgressCard extends StatelessWidget {
                 )
               else
                 Text(l10n.pathComplete,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.onHero)),
             ],
           ),
         ),

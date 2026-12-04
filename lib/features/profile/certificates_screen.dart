@@ -45,7 +45,7 @@ class CertificatesScreen extends ConsumerWidget {
                               c.expiresAt == null
                                   ? l10n.issuedOn(Fmt.fullDate(c.issuedAt))
                                   : l10n.validUntil(Fmt.fullDate(c.expiresAt!)),
-                              style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                              style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                             ),
                           ],
                         ),

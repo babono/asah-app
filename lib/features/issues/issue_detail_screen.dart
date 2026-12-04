@@ -217,7 +217,7 @@ class _StepRow extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                           color: step.done ? AppColors.text : AppColors.textSecondary)),
                   const SizedBox(height: 2),
-                  Text(step.subtitle, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                  Text(step.subtitle, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                   if (step.mediaId != null) ...[
                     const SizedBox(height: 8),
                     MediaImage(step.mediaId!, height: 140),

@@ -46,10 +46,10 @@ class MeScreen extends ConsumerWidget {
                       Text(p.fullName, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                       Text(
                         [p.positionName, session.outlet?.name].whereType<String>().join(' · '),
-                        style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                        style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                       ),
                       if (p.phone != null)
-                        Text(p.phone!, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                        Text(p.phone!, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                     ],
                   ),
                 ),
@@ -64,13 +64,13 @@ class MeScreen extends ConsumerWidget {
               borderColor: AppColors.warningSoft,
               child: Row(
                 children: [
-                  const Icon(Icons.star_outline_rounded, color: AppColors.warning),
+                  Icon(Icons.star_outline_rounded, color: AppColors.warning),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(l10n.rateMentorPrompt(m.mentorName ?? ''),
-                        style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.warning)),
+                        style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.warning)),
                   ),
-                  const Icon(Icons.chevron_right_rounded, color: AppColors.warning),
+                  Icon(Icons.chevron_right_rounded, color: AppColors.warning),
                 ],
               ),
             ),
@@ -87,7 +87,7 @@ class MeScreen extends ConsumerWidget {
                 label: l10n.itemsWaitingToSync(sync.jobs.length),
                 trailing: sync.running
                     ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                    : Text(l10n.syncNow, style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700)),
+                    : Text(l10n.syncNow, style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700)),
                 onTap: () => ref.read(syncProvider.notifier).processAll(),
               ),
           ]),
@@ -140,7 +140,7 @@ class _Link extends StatelessWidget {
     return ListTile(
       leading: Icon(icon, color: AppColors.textStrong),
       title: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
-      trailing: trailing ?? const Icon(Icons.chevron_right_rounded, color: AppColors.icon),
+      trailing: trailing ?? Icon(Icons.chevron_right_rounded, color: AppColors.icon),
       onTap: onTap,
     );
   }

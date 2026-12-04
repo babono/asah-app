@@ -140,7 +140,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                         ),
                         if (!short) ...[
                           const SizedBox(height: 12),
-                          const Text(
+                          Text(
                             AppConfig.clientName,
                             style: TextStyle(fontSize: 15, color: AppColors.onPrimaryMuted),
                           ),
@@ -206,11 +206,11 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       fields: [
         Text(l10n.signIn, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
         const SizedBox(height: 6),
-        Text(l10n.signInSub, style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.textSecondary)),
+        Text(l10n.signInSub, style: TextStyle(fontSize: 14, height: 1.5, color: AppColors.textSecondary)),
         const SizedBox(height: 20),
         Text(
           l10n.phoneNumber,
-          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textStrong),
+          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textStrong),
         ),
         const SizedBox(height: 8),
         TextField(
@@ -224,13 +224,13 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             prefixIcon: Container(
               margin: const EdgeInsets.only(right: 12),
               width: 64,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.background,
                 border: Border(right: BorderSide(color: AppColors.border)),
-                borderRadius: BorderRadius.horizontal(left: Radius.circular(12)),
+                borderRadius: const BorderRadius.horizontal(left: Radius.circular(12)),
               ),
               alignment: Alignment.center,
-              child: const Text(
+              child: Text(
                 AppConfig.defaultDialCode,
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textStrong),
               ),
@@ -247,7 +247,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           Text(
             l10n.noAccount,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+            style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
           ),
         ],
       ],
@@ -271,7 +271,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         ),
         Text(l10n.enterCode, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
         const SizedBox(height: 6),
-        Text(l10n.sentTo(_e164), style: const TextStyle(fontSize: 14, color: AppColors.textSecondary)),
+        Text(l10n.sentTo(_e164), style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
         const SizedBox(height: 20),
         TextField(
           controller: _code,
@@ -288,7 +288,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         ),
         const SizedBox(height: 16),
         _resendIn > 0
-            ? Text(l10n.resendIn(_resendIn), style: const TextStyle(fontSize: 13, color: AppColors.textSecondary))
+            ? Text(l10n.resendIn(_resendIn), style: TextStyle(fontSize: 13, color: AppColors.textSecondary))
             : Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton(onPressed: _busy ? null : _sendCode, child: Text(l10n.resendCode)),

@@ -2,21 +2,34 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
 import '../utils/errors.dart';
 
 class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.title, {super.key, this.trailing});
+  const SectionTitle(this.title, {super.key, this.trailing, this.ornament});
   final String title;
   final Widget? trailing;
 
+  /// Small kanji after the title for ornate brands (YUME: 点検 next to "Checklists").
+  final String? ornament;
+
   @override
   Widget build(BuildContext context) {
+    final p = AppColors.palette;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
+        crossAxisAlignment: p.ornate ? CrossAxisAlignment.center : CrossAxisAlignment.end,
         children: [
-          Expanded(child: Text(title, style: Theme.of(context).textTheme.titleMedium)),
+          Expanded(
+            child: p.displayFont == null
+                ? Text(title, style: Theme.of(context).textTheme.titleMedium)
+                : Text.rich(TextSpan(children: [
+                    TextSpan(text: title, style: AppTheme.display(fontSize: 21)),
+                    if (ornament != null && p.ornate)
+                      TextSpan(text: '  $ornament', style: AppTheme.display(fontSize: 13, color: AppColors.primary)),
+                  ])),
+          ),
           ?trailing,
         ],
       ),
@@ -53,12 +66,12 @@ class TabHeader extends StatelessWidget {
               children: [
                 if (overline != null)
                   Text(overline!,
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textSecondary)),
                 const SizedBox(height: 4),
                 Text(title, style: Theme.of(context).textTheme.headlineMedium),
                 if (caption != null) ...[
                   const SizedBox(height: 4),
-                  Text(caption!, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                  Text(caption!, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                 ],
               ],
             ),
@@ -85,7 +98,7 @@ class TwoLineTitle extends StatelessWidget {
         Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis),
         if (subtitle != null)
           Text(subtitle!,
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w400, color: AppColors.textSecondary),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w400, color: AppColors.textSecondary),
               overflow: TextOverflow.ellipsis),
       ],
     );
@@ -124,7 +137,7 @@ class BottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.surface,
         border: Border(top: BorderSide(color: AppColors.border)),
       ),

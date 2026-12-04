@@ -38,7 +38,7 @@ class MyMentorScreen extends ConsumerWidget {
                       children: [
                         Text(m.mentorName ?? '', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                         Text(l10n.mentorSince(Fmt.fullDate(m.startedAt)),
-                            style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                            style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                       ],
                     ),
                   ),

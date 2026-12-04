@@ -96,7 +96,7 @@ class CheckinCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(l10n.weekOf(Fmt.day(checkin.weekOf)),
-                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
             const SizedBox(height: 6),
             Text(checkin.feedback, style: const TextStyle(fontSize: 14, height: 1.45)),
             if (checkin.goals != null && checkin.goals!.isNotEmpty) ...[

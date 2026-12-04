@@ -101,7 +101,7 @@ class _ModuleBody extends ConsumerWidget {
         else if (a.summary != null && a.summary!.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 16),
-            child: Text(a.summary!, style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.textStrong)),
+            child: Text(a.summary!, style: TextStyle(fontSize: 14, height: 1.5, color: AppColors.textStrong)),
           ),
         for (final b in d.blocks)
           Padding(
@@ -277,11 +277,11 @@ class _QuizCard extends StatelessWidget {
           ],
           if (!d.contentDone && !d.quizPassed) ...[
             const SizedBox(height: 8),
-            Text(l10n.finishLessonsFirst, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+            Text(l10n.finishLessonsFirst, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
           ],
           if (left == 0 && !d.quizPassed) ...[
             const SizedBox(height: 8),
-            Text(l10n.noAttemptsLeft, style: const TextStyle(fontSize: 13, color: AppColors.danger)),
+            Text(l10n.noAttemptsLeft, style: TextStyle(fontSize: 13, color: AppColors.danger)),
           ],
           if (canStart) ...[
             const SizedBox(height: 12),
@@ -309,7 +309,7 @@ class _PracticalCard extends StatelessWidget {
 
     Widget status;
     if (last == null) {
-      status = Text(l10n.practicalHowTo, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary));
+      status = Text(l10n.practicalHowTo, style: TextStyle(fontSize: 13, color: AppColors.textSecondary));
     } else if (last.status == 'pending') {
       status = InfoBanner(icon: Icons.hourglass_top_rounded, text: l10n.practicalWaiting);
     } else if (last.status == 'passed') {
@@ -339,7 +339,7 @@ class _PracticalCard extends StatelessWidget {
                         Text(c.title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                         if (scores[c.id]?.note != null)
                           Text(scores[c.id]!.note!,
-                              style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                              style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                       ],
                     ),
                   ),

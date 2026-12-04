@@ -35,10 +35,10 @@ class MediaImage extends ConsumerWidget {
               data: (u) => Image.network(
                 u,
                 fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined, color: AppColors.textSecondary),
+                errorBuilder: (_, _, _) => Icon(Icons.broken_image_outlined, color: AppColors.textSecondary),
               ),
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (_, _) => const Icon(Icons.photo_camera_outlined, size: 36, color: AppColors.textSecondary),
+              error: (_, _) => Icon(Icons.photo_camera_outlined, size: 36, color: AppColors.textSecondary),
             ),
             if (caption != null) Positioned(left: 10, bottom: 10, child: _Caption(caption!)),
           ],
@@ -294,7 +294,7 @@ class _VideoView extends StatelessWidget {
                 controller,
                 allowScrubbing: true,
                 padding: EdgeInsets.only(top: fullScreen ? 12 : 4),
-                colors: const VideoProgressColors(playedColor: AppColors.accent, bufferedColor: Colors.white30),
+                colors: VideoProgressColors(playedColor: AppColors.accent, bufferedColor: Colors.white30),
               ),
             ),
           ],
@@ -364,7 +364,7 @@ class _PlayButton extends StatelessWidget {
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onTap,
-          child: const SizedBox(
+          child: SizedBox(
             width: 64,
             height: 64,
             child: Icon(Icons.play_arrow_rounded, size: 34, color: AppColors.primary),

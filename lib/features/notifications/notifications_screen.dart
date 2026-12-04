@@ -83,21 +83,23 @@ class NotificationBell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final unread = ref.watch(unreadCountProvider).value ?? 0;
+    final round = AppColors.palette.pillButtons;
+    final radius = BorderRadius.circular(round ? 999 : 14);
     return Semantics(
       label: unread > 0 ? l10n.notificationsUnread(unread) : l10n.notifications,
       button: true,
       child: Material(
         color: AppColors.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-          side: const BorderSide(color: AppColors.border),
+          borderRadius: radius,
+          side: BorderSide(color: round ? AppColors.inputBorder : AppColors.border),
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: radius,
           onTap: () => context.push('/notifications'),
           child: SizedBox(
-            width: 44,
-            height: 44,
+            width: round ? 48 : 44,
+            height: round ? 48 : 44,
             child: Stack(
               alignment: Alignment.center,
               children: [
@@ -112,7 +114,7 @@ class NotificationBell extends ConsumerWidget {
                       decoration: BoxDecoration(
                         color: AppColors.belowTarget,
                         shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white, width: 2),
+                        border: Border.all(color: AppColors.surface, width: 2),
                       ),
                     ),
                   ),

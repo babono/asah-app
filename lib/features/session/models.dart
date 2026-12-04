@@ -1,3 +1,4 @@
+import '../../core/theme/brand_palette.dart';
 import '../../core/utils/format.dart';
 
 class Outlet {
@@ -7,6 +8,7 @@ class Outlet {
     required this.brandId,
     required this.areaId,
     this.brandName,
+    this.brandTheme = BrandTheme.asah,
     this.areaName,
     this.latitude,
     this.longitude,
@@ -19,6 +21,9 @@ class Outlet {
   final String brandId;
   final String areaId;
   final String? brandName;
+
+  /// The brand's look in the app (`brands.theme`).
+  final BrandTheme brandTheme;
   final String? areaName;
   final double? latitude;
   final double? longitude;
@@ -26,7 +31,7 @@ class Outlet {
   final String timezone;
 
   static const select = 'id, name, brand_id, area_id, latitude, longitude, geofence_radius_m, timezone, '
-      'brands(name), areas(name)';
+      'brands(name, theme), areas(name)';
 
   factory Outlet.fromJson(Map<String, dynamic> j) => Outlet(
         id: j['id'] as String,
@@ -34,6 +39,7 @@ class Outlet {
         brandId: j['brand_id'] as String,
         areaId: j['area_id'] as String,
         brandName: (j['brands'] as Map?)?['name'] as String?,
+        brandTheme: BrandTheme.fromKey((j['brands'] as Map?)?['theme'] as String?),
         areaName: (j['areas'] as Map?)?['name'] as String?,
         latitude: asNum(j['latitude'])?.toDouble(),
         longitude: asNum(j['longitude'])?.toDouble(),
@@ -46,7 +52,7 @@ class Outlet {
         'name': name,
         'brand_id': brandId,
         'area_id': areaId,
-        'brands': {'name': brandName},
+        'brands': {'name': brandName, 'theme': brandTheme.name},
         'areas': {'name': areaName},
         'latitude': latitude,
         'longitude': longitude,

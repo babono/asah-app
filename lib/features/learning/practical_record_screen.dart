@@ -112,7 +112,7 @@ class _PracticalRecordScreenState extends ConsumerState<PracticalRecordScreen> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(Icons.check_circle_outline, size: 18, color: AppColors.primary),
+                        Icon(Icons.check_circle_outline, size: 18, color: AppColors.primary),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Column(
@@ -121,7 +121,7 @@ class _PracticalRecordScreenState extends ConsumerState<PracticalRecordScreen> {
                               Text(r.title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                               if (r.description != null)
                                 Text(r.description!,
-                                    style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                                    style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                             ],
                           ),
                         ),
@@ -152,8 +152,8 @@ class _PracticalRecordScreenState extends ConsumerState<PracticalRecordScreen> {
                 child: FilledButton(
                   onPressed: _uploading || !online ? null : _submit,
                   child: _uploading
-                      ? const SizedBox(
-                          width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))
+                      ? SizedBox(
+                          width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.primary))
                       : Text(l10n.sendToMentor),
                 ),
               ),
