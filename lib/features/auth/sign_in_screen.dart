@@ -214,35 +214,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textStrong),
         ),
         const SizedBox(height: 8),
-        TextField(
-          controller: _phone,
-          keyboardType: TextInputType.phone,
-          autofillHints: const [AutofillHints.telephoneNumberNational],
-          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[\d ]'))],
-          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
-          decoration: InputDecoration(
-            hintText: '812 3456 7890',
-            // OutlineInputBorder draws its whole stroke inside the field's edge;
-            // inset the grey box by the stroke width so it does not cover it.
-            prefixIcon: Container(
-              margin: const EdgeInsets.fromLTRB(_fieldBorder, _fieldBorder, 12, _fieldBorder),
-              width: 64,
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                border: Border(right: BorderSide(color: AppColors.border)),
-                borderRadius: const BorderRadius.horizontal(
-                  left: Radius.circular(AppTheme.radiusInput - _fieldBorder),
-                ),
-              ),
-              alignment: Alignment.center,
-              child: Text(
-                AppConfig.defaultDialCode,
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textStrong),
-              ),
-            ),
-          ),
-          onSubmitted: (_) => _sendCode(),
-        ),
+        _PhoneField(controller: _phone, onSubmitted: _sendCode),
       ],
       actions: [
         FilledButton(onPressed: _busy ? null : _sendCode, child: _busy ? const _Spinner() : Text(l10n.sendCode)),
@@ -356,5 +328,85 @@ class _LanguageToggle extends StatelessWidget {
   }
 }
 
-/// Text field outline width (app_theme.dart inputDecorationTheme).
-const _fieldBorder = 1.5;
+/// The phone field: a grey "+62" segment and the input inside one rounded
+/// box. The outline is painted on top of both (foregroundDecoration), so the
+/// segment can fill the box edge to edge without covering the border.
+class _PhoneField extends StatefulWidget {
+  const _PhoneField({required this.controller, required this.onSubmitted});
+  final TextEditingController controller;
+  final VoidCallback onSubmitted;
+
+  @override
+  State<_PhoneField> createState() => _PhoneFieldState();
+}
+
+class _PhoneFieldState extends State<_PhoneField> {
+  final _focus = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    _focus.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const radius = BorderRadius.all(Radius.circular(AppTheme.radiusInput));
+    return GestureDetector(
+      onTap: _focus.requestFocus,
+      child: Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(color: AppColors.surface, borderRadius: radius),
+        // Same outline as the theme's text fields (1.5, primary when focused).
+        foregroundDecoration: BoxDecoration(
+          borderRadius: radius,
+          border: Border.all(color: _focus.hasFocus ? AppColors.primary : AppColors.inputBorder, width: 1.5),
+        ),
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                width: 64,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.background,
+                  border: Border(right: BorderSide(color: AppColors.border)),
+                ),
+                child: Text(
+                  AppConfig.defaultDialCode,
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textStrong),
+                ),
+              ),
+              Expanded(
+                child: TextField(
+                  controller: widget.controller,
+                  focusNode: _focus,
+                  keyboardType: TextInputType.phone,
+                  autofillHints: const [AutofillHints.telephoneNumberNational],
+                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[\d ]'))],
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
+                  decoration: const InputDecoration(
+                    hintText: '812 3456 7890',
+                    filled: false,
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+                  ),
+                  onSubmitted: (_) => widget.onSubmitted(),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
