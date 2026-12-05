@@ -39,6 +39,10 @@ flutter:
   uses-material-design: true
   generate: true
 
+  # ASAH mark on the sign-in screen: the gem from assets/brand/asah-icon.svg (the app icon art).
+  assets:
+    - assets/brand/asah_mark.png
+
   # Brand fonts, cut down to Latin plus the few CJK marks the designs use
   # (see tool/subset_fonts.py), so they work offline from the first launch.
   # Other characters fall back to the system font. OFL licences alongside.
