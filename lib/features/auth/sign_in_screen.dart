@@ -222,8 +222,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
           decoration: InputDecoration(
             hintText: '812 3456 7890',
-            // The outline is drawn centred on the field's edge; inset the grey
-            // box by its inner half so the box does not paint over it.
+            // OutlineInputBorder draws its whole stroke inside the field's edge;
+            // inset the grey box by the stroke width so it does not cover it.
             prefixIcon: Container(
               margin: const EdgeInsets.fromLTRB(_fieldBorder, _fieldBorder, 12, _fieldBorder),
               width: 64,
@@ -356,5 +356,5 @@ class _LanguageToggle extends StatelessWidget {
   }
 }
 
-/// Inner half of the text field outline (1.5 wide, app_theme.dart inputDecorationTheme).
-const _fieldBorder = 0.75;
+/// Text field outline width (app_theme.dart inputDecorationTheme).
+const _fieldBorder = 1.5;
