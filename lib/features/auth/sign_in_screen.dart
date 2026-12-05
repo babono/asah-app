@@ -10,6 +10,7 @@ import '../../core/l10n/l10n.dart';
 import '../../core/l10n/locale_controller.dart';
 import '../../core/supabase/supabase_providers.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/utils/errors.dart';
 import '../../core/widgets/widgets.dart';
 import 'logo.dart';
@@ -221,13 +222,17 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
           decoration: InputDecoration(
             hintText: '812 3456 7890',
+            // The outline is drawn centred on the field's edge; inset the grey
+            // box by its inner half so the box does not paint over it.
             prefixIcon: Container(
-              margin: const EdgeInsets.only(right: 12),
+              margin: const EdgeInsets.fromLTRB(_fieldBorder, _fieldBorder, 12, _fieldBorder),
               width: 64,
               decoration: BoxDecoration(
                 color: AppColors.background,
                 border: Border(right: BorderSide(color: AppColors.border)),
-                borderRadius: const BorderRadius.horizontal(left: Radius.circular(12)),
+                borderRadius: const BorderRadius.horizontal(
+                  left: Radius.circular(AppTheme.radiusInput - _fieldBorder),
+                ),
               ),
               alignment: Alignment.center,
               child: Text(
@@ -350,3 +355,6 @@ class _LanguageToggle extends StatelessWidget {
     );
   }
 }
+
+/// Inner half of the text field outline (1.5 wide, app_theme.dart inputDecorationTheme).
+const _fieldBorder = 0.75;
