@@ -28,6 +28,7 @@ class _PracticalRecordScreenState extends ConsumerState<PracticalRecordScreen> {
   XFile? _video;
   VideoPlayerController? _preview;
   bool _uploading = false;
+  double _progress = 0;
 
   @override
   void dispose() {
@@ -50,9 +51,13 @@ class _PracticalRecordScreenState extends ConsumerState<PracticalRecordScreen> {
 
   Future<void> _submit() async {
     final l10n = context.l10n;
-    setState(() => _uploading = true);
+    setState(() {
+      _uploading = true;
+      _progress = 0;
+    });
     try {
-      final mediaId = await ref.read(mediaRepositoryProvider).uploadVideo(_video!, kind: 'practical_video');
+      final mediaId = await ref.read(mediaRepositoryProvider).uploadVideo(_video!,
+          kind: 'practical_video', onProgress: (p) => mounted ? setState(() => _progress = p) : null);
       await ref.read(learningRepositoryProvider).submitPractical(widget.assignmentId, mediaId);
       ref.invalidate(moduleDetailProvider(widget.assignmentId));
       if (!mounted) return;
@@ -152,8 +157,15 @@ class _PracticalRecordScreenState extends ConsumerState<PracticalRecordScreen> {
                 child: FilledButton(
                   onPressed: _uploading || !online ? null : _submit,
                   child: _uploading
-                      ? SizedBox(
-                          width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.primary))
+                      ? Row(mainAxisSize: MainAxisSize.min, children: [
+                          SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(
+                                  strokeWidth: 2.5, value: _progress > 0 ? _progress : null, color: AppColors.primary)),
+                          const SizedBox(width: 10),
+                          Text(l10n.uploadingPercent((_progress * 100).round())),
+                        ])
                       : Text(l10n.sendToMentor),
                 ),
               ),

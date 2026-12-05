@@ -709,6 +709,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sendToMentor => 'Send to mentor';
 
   @override
+  String uploadingPercent(int percent) {
+    return 'Uploading $percent%';
+  }
+
+  @override
   String get practicalSent => 'Sent to your mentor.';
 
   @override

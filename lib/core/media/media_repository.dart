@@ -1,4 +1,4 @@
-import 'dart:convert';
+import 'dart:io';
 
 import 'package:cross_file/cross_file.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +8,7 @@ import 'package:uuid/uuid.dart';
 
 import '../config/app_config.dart';
 import '../supabase/supabase_providers.dart';
+import 'tus_upload.dart';
 
 /// Signed playback URLs for a video (Cloudflare Stream, or an MP4 in Storage).
 class StreamPlayback {
@@ -75,33 +76,28 @@ class MediaRepository {
     return url;
   }
 
-  /// Uploads a video to Cloudflare Stream through a one-time direct upload URL.
-  /// The app uploads practical_video (trainee); training videos come from the admin web.
+  /// Uploads a video to Cloudflare Stream (resumable, in chunks, see
+  /// [TusUpload]) and returns the media_files id. The app uploads
+  /// practical_video (trainee); training videos come from the admin web.
+  /// Cloudflare transcodes it; the row turns "ready" via stream-webhook.
   ///
   /// Until Cloudflare Stream is set up on the backend, the video goes to
   /// Supabase Storage instead (max 50 MB); stream-playback serves both.
   Future<String> uploadVideo(XFile video, {required String kind, void Function(double)? onProgress}) async {
-    final FunctionResponse res;
+    final token = _db.auth.currentSession?.accessToken;
+    if (token == null) throw StateError('Not signed in');
+    final upload = TusUpload(
+      client: http.Client(),
+      createUrl: Uri.parse('${AppConfig.supabaseUrl}/functions/v1/stream-tus-upload?kind=$kind'),
+      headers: {'Authorization': 'Bearer $token', 'apikey': AppConfig.supabaseAnonKey},
+    );
     try {
-      res = await _db.functions.invoke('stream-upload', body: {'kind': kind});
-    } on FunctionException catch (e) {
-      if ('${e.details}'.contains('not configured')) return _uploadVideoToStorage(video, kind: kind, onProgress: onProgress);
-      rethrow;
+      return await upload.send(File(video.path), name: video.name.isEmpty ? null : video.name, onProgress: onProgress);
+    } on StreamNotConfigured {
+      return _uploadVideoToStorage(video, kind: kind, onProgress: onProgress);
+    } finally {
+      upload.client.close();
     }
-    final data = res.data as Map<String, dynamic>;
-    final uploadUrl = data['upload_url'] as String;
-
-    final bytes = await video.readAsBytes();
-    final request = http.MultipartRequest('POST', Uri.parse(uploadUrl))
-      ..files.add(http.MultipartFile.fromBytes('file', bytes, filename: video.name.isEmpty ? 'video.mp4' : video.name));
-    onProgress?.call(0.1);
-    final streamed = await request.send();
-    final body = await streamed.stream.bytesToString();
-    if (streamed.statusCode >= 300) {
-      throw Exception('Video upload failed (${streamed.statusCode}): ${_cfError(body)}');
-    }
-    onProgress?.call(1);
-    return data['media_file_id'] as String;
   }
 
   Future<String> _uploadVideoToStorage(XFile video, {required String kind, void Function(double)? onProgress}) async {
@@ -138,15 +134,6 @@ class MediaRepository {
   Future<StreamPlayback> playback(String mediaId, {bool download = false}) async {
     final res = await _db.functions.invoke('stream-playback', body: {'media_file_id': mediaId, 'download': download});
     return StreamPlayback.fromJson(res.data as Map<String, dynamic>);
-  }
-
-  String _cfError(String body) {
-    try {
-      final j = jsonDecode(body);
-      return (j['errors'] as List?)?.map((e) => e['message']).join(', ') ?? body;
-    } catch (_) {
-      return body;
-    }
   }
 }
 
