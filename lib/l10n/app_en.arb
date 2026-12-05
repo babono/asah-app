@@ -468,6 +468,8 @@
   "whatMentorChecks": "What your mentor checks",
   "record": "Record",
   "sendToMentor": "Send to mentor",
+  "uploadingPercent": "Uploading {percent}%",
+  "@uploadingPercent": {"placeholders": {"percent": {"type": "int"}}},
   "practicalSent": "Sent to your mentor.",
   "learningPath": "Learning path",
   "certificates": "Certificates",

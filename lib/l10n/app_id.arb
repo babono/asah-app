@@ -188,6 +188,7 @@
   "whatMentorChecks": "Yang dinilai mentor",
   "record": "Rekam",
   "sendToMentor": "Kirim ke mentor",
+  "uploadingPercent": "Mengunggah {percent}%",
   "practicalSent": "Terkirim ke mentor.",
   "learningPath": "Jalur belajar",
   "certificates": "Sertifikat",

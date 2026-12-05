@@ -659,6 +659,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get sendToMentor => 'Kirim ke mentor';
 
   @override
+  String uploadingPercent(int percent) {
+    return 'Mengunggah $percent%';
+  }
+
+  @override
   String get practicalSent => 'Terkirim ke mentor.';
 
   @override

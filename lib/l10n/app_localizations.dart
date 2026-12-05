@@ -1226,6 +1226,12 @@ abstract class AppLocalizations {
   /// **'Send to mentor'**
   String get sendToMentor;
 
+  /// No description provided for @uploadingPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading {percent}%'**
+  String uploadingPercent(int percent);
+
   /// No description provided for @practicalSent.
   ///
   /// In en, this message translates to:
