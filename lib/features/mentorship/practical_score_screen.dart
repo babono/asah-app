@@ -14,7 +14,8 @@ import 'mentorship_repository.dart';
 
 typedef _Data = ({PracticalSubmission sub, List<RubricCriterion> rubric, AiPracticalCheck? ai, PracticalGuide? guide});
 
-final _submissionProvider = FutureProvider.family<_Data, String>((ref, id) async {
+/// Reloaded by live updates when the AI check finishes (app/live_updates.dart).
+final practicalScoreProvider = FutureProvider.family<_Data, String>((ref, id) async {
   final repo = ref.watch(mentorshipRepositoryProvider);
   final s = await repo.submission(id);
   final v = s.moduleVersionId;
@@ -73,14 +74,14 @@ class _PracticalScoreScreenState extends ConsumerState<PracticalScoreScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final data = ref.watch(_submissionProvider(widget.submissionId));
+    final data = ref.watch(practicalScoreProvider(widget.submissionId));
     final trainee = data.value == null ? null : ref.watch(peopleProvider(data.value!.sub.userId)).value?[data.value!.sub.userId];
 
     return Scaffold(
       appBar: AppBar(title: TwoLineTitle(l10n.practicalTest, [trainee?.name, data.value?.sub.moduleTitle].whereType<String>().join(' · '))),
       body: AsyncBody(
         value: data,
-        onRetry: () => ref.invalidate(_submissionProvider(widget.submissionId)),
+        onRetry: () => ref.invalidate(practicalScoreProvider(widget.submissionId)),
         builder: (d) {
           final (:sub, :rubric, :ai, :guide) = d;
           final scored = sub.status != 'pending';
