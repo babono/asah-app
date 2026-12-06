@@ -50,6 +50,9 @@ class _AsahAppState extends ConsumerState<AsahApp> {
       title: AppConfig.appName,
       debugShowCheckedModeBanner: false,
       theme: _themes.putIfAbsent(brand, () => AppTheme.of(palette)),
+      // The palette swaps at once (AppColors is global); animating between two
+      // brands' themes would only lerp text styles that do not match and throw.
+      themeAnimationDuration: Duration.zero,
       routerConfig: ref.watch(routerProvider),
       locale: locale ?? const Locale('id'),
       supportedLocales: AppLocalizations.supportedLocales,
