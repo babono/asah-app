@@ -31,6 +31,9 @@ Future<XFile?> recordVideo({Duration maxDuration = const Duration(minutes: 5)}) 
   return ImagePicker().pickVideo(source: ImageSource.camera, maxDuration: maxDuration);
 }
 
+/// True when integration tests replaced the camera (screens skip their own recorder).
+bool get usingTestCamera => debugCameraOverride != null;
+
 /// Stand-in camera for integration tests and demo recordings: the iOS
 /// simulator has no camera. Never set in the app itself.
 @visibleForTesting

@@ -1119,5 +1119,27 @@
     }
   },
   "aiAllAreasCovered": "All areas are in the photos",
-  "aiPhotoUnclearHint": "A photo looks unclear. Retake it if you can."
+  "aiPhotoUnclearHint": "A photo looks unclear. Retake it if you can.",
+  "howToRecord": "How to record",
+  "exampleFraming": "Example of the right framing",
+  "recordingStepsHint": "While recording, tap Next when you start each step:",
+  "keepInFrame": "Keep everything inside the frame",
+  "startRecording": "Start recording",
+  "stepOf": "Step {n} of {total}",
+  "@stepOf": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "nextStep": "Next step",
+  "finishRecording": "Finish",
+  "stopRecording": "Stop",
+  "recordAtLeast": "Keep going: record at least {seconds} seconds",
+  "@recordAtLeast": {"placeholders": {"seconds": {"type": "int"}}},
+  "discardRecording": "Discard this recording?",
+  "discard": "Discard",
+  "cameraUnavailable": "The camera could not start.",
+  "useSystemCamera": "Use the phone camera",
+  "aiChecking": "The AI is still checking this video. Its suggestions appear here when ready.",
+  "aiYouDecide": "AI suggestions (trial) are shown under each line. They are only a hint: you decide.",
+  "aiVideoUnclear": "The AI could not see this video clearly enough to suggest anything.",
+  "aiPass": "AI: pass",
+  "aiRedo": "AI: redo",
+  "aiUnsure": "AI: not sure"
 }

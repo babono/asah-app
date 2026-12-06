@@ -1562,4 +1562,72 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get aiPhotoUnclearHint =>
       'Ada foto yang kurang jelas. Ambil ulang jika bisa.';
+
+  @override
+  String get howToRecord => 'Cara merekam';
+
+  @override
+  String get exampleFraming => 'Contoh posisi kamera yang benar';
+
+  @override
+  String get recordingStepsHint =>
+      'Saat merekam, ketuk Berikutnya setiap kali mulai langkah baru:';
+
+  @override
+  String get keepInFrame => 'Pastikan semua masuk di dalam bingkai';
+
+  @override
+  String get startRecording => 'Mulai merekam';
+
+  @override
+  String stepOf(int n, int total) {
+    return 'Langkah $n dari $total';
+  }
+
+  @override
+  String get nextStep => 'Langkah berikutnya';
+
+  @override
+  String get finishRecording => 'Selesai';
+
+  @override
+  String get stopRecording => 'Berhenti';
+
+  @override
+  String recordAtLeast(int seconds) {
+    return 'Lanjutkan: rekam minimal $seconds detik';
+  }
+
+  @override
+  String get discardRecording => 'Buang rekaman ini?';
+
+  @override
+  String get discard => 'Buang';
+
+  @override
+  String get cameraUnavailable => 'Kamera tidak bisa dibuka.';
+
+  @override
+  String get useSystemCamera => 'Pakai kamera ponsel';
+
+  @override
+  String get aiChecking =>
+      'AI masih memeriksa video ini. Sarannya akan muncul di sini.';
+
+  @override
+  String get aiYouDecide =>
+      'Saran AI (uji coba) ada di bawah setiap baris. Hanya petunjuk: Anda yang menilai.';
+
+  @override
+  String get aiVideoUnclear =>
+      'AI tidak bisa melihat video ini dengan cukup jelas untuk memberi saran.';
+
+  @override
+  String get aiPass => 'AI: lulus';
+
+  @override
+  String get aiRedo => 'AI: ulang';
+
+  @override
+  String get aiUnsure => 'AI: ragu';
 }

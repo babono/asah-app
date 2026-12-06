@@ -2749,6 +2749,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A photo looks unclear. Retake it if you can.'**
   String get aiPhotoUnclearHint;
+
+  /// No description provided for @howToRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'How to record'**
+  String get howToRecord;
+
+  /// No description provided for @exampleFraming.
+  ///
+  /// In en, this message translates to:
+  /// **'Example of the right framing'**
+  String get exampleFraming;
+
+  /// No description provided for @recordingStepsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'While recording, tap Next when you start each step:'**
+  String get recordingStepsHint;
+
+  /// No description provided for @keepInFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep everything inside the frame'**
+  String get keepInFrame;
+
+  /// No description provided for @startRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Start recording'**
+  String get startRecording;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of {total}'**
+  String stepOf(int n, int total);
+
+  /// No description provided for @nextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get nextStep;
+
+  /// No description provided for @finishRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get finishRecording;
+
+  /// No description provided for @stopRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopRecording;
+
+  /// No description provided for @recordAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going: record at least {seconds} seconds'**
+  String recordAtLeast(int seconds);
+
+  /// No description provided for @discardRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this recording?'**
+  String get discardRecording;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @cameraUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera could not start.'**
+  String get cameraUnavailable;
+
+  /// No description provided for @useSystemCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the phone camera'**
+  String get useSystemCamera;
+
+  /// No description provided for @aiChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI is still checking this video. Its suggestions appear here when ready.'**
+  String get aiChecking;
+
+  /// No description provided for @aiYouDecide.
+  ///
+  /// In en, this message translates to:
+  /// **'AI suggestions (trial) are shown under each line. They are only a hint: you decide.'**
+  String get aiYouDecide;
+
+  /// No description provided for @aiVideoUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI could not see this video clearly enough to suggest anything.'**
+  String get aiVideoUnclear;
+
+  /// No description provided for @aiPass.
+  ///
+  /// In en, this message translates to:
+  /// **'AI: pass'**
+  String get aiPass;
+
+  /// No description provided for @aiRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'AI: redo'**
+  String get aiRedo;
+
+  /// No description provided for @aiUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'AI: not sure'**
+  String get aiUnsure;
 }
 
 class _AppLocalizationsDelegate

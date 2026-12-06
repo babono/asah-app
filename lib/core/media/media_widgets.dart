@@ -110,10 +110,11 @@ class StreamVideo extends ConsumerStatefulWidget {
   final double height;
 
   @override
-  ConsumerState<StreamVideo> createState() => _StreamVideoState();
+  ConsumerState<StreamVideo> createState() => StreamVideoState();
 }
 
-class _StreamVideoState extends ConsumerState<StreamVideo> {
+/// Public so a screen can jump to a moment: `GlobalKey<StreamVideoState>`.
+class StreamVideoState extends ConsumerState<StreamVideo> {
   VideoPlayerController? _controller;
   String? _error;
   bool _loading = false;
@@ -149,6 +150,18 @@ class _StreamVideoState extends ConsumerState<StreamVideo> {
     } finally {
       if (mounted) setState(() => _loading = false);
     }
+  }
+
+  /// Plays from [position], loading the video first if it is not playing yet.
+  Future<void> seekTo(Duration position) async {
+    if (_controller == null) {
+      if (_loading) return;
+      await _start();
+    }
+    final c = _controller;
+    if (c == null) return;
+    await c.seekTo(position);
+    await c.play();
   }
 
   /// Reports once that the video was watched to the end. The controls redraw

@@ -134,7 +134,7 @@ class LearningRepository {
             .select(PracticalSubmission.select)
             .eq('assignment_id', assignmentId)
             .order('submitted_at', ascending: false),
-        _db.from('module_versions').select('certificate_valid_days').eq('id', v).maybeSingle(),
+        _db.from('module_versions').select('certificate_valid_days, practical_guide').eq('id', v).maybeSingle(),
       ]);
       final quizRow = results[2] as Map<String, dynamic>?;
       int? pos, len;
@@ -163,6 +163,7 @@ class LearningRepository {
         'rubric': results[4],
         'submissions': results[5],
         'cert_days': (results[6] as Map?)?['certificate_valid_days'],
+        'guide': (results[6] as Map?)?['practical_guide'],
         'pos': pos,
         'len': len,
         'path_name': pathName,
@@ -189,6 +190,7 @@ class LearningRepository {
       submissions:
           (j['submissions'] as List).map((s) => PracticalSubmission.fromJson(s as Map<String, dynamic>)).toList(),
       certificateValidDays: j['cert_days'] as int?,
+      guide: PracticalGuide.fromJson(j['guide']),
       positionInPath: j['pos'] as int?,
       pathLength: j['len'] as int?,
       pathName: j['path_name'] as String?,
@@ -227,8 +229,13 @@ class LearningRepository {
     return (score: res['score_pct'] as num, passed: res['passed'] as bool);
   }
 
-  Future<void> submitPractical(String assignmentId, String mediaId) async {
-    await _db.rpc('submit_practical', params: {'p_assignment': assignmentId, 'p_media': mediaId});
+  /// [steps]: when the trainee started each guide step while recording.
+  Future<void> submitPractical(String assignmentId, String mediaId, {List<StepMark> steps = const []}) async {
+    await _db.rpc('submit_practical', params: {
+      'p_assignment': assignmentId,
+      'p_media': mediaId,
+      if (steps.isNotEmpty) 'p_steps': steps.map((m) => m.toJson()).toList(),
+    });
   }
 
   Future<List<Certificate>> certificates(String userId) async {
