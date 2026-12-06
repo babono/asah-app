@@ -1680,6 +1680,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nextStep => 'Next step';
 
   @override
+  String get pausedGetReady => 'Paused · get ready for the next step';
+
+  @override
+  String startStep(int n) {
+    return 'Start step $n';
+  }
+
+  @override
+  String get recordingPausedBadge => 'Paused';
+
+  @override
   String get finishRecording => 'Finish';
 
   @override

@@ -1588,6 +1588,17 @@ class AppLocalizationsId extends AppLocalizations {
   String get nextStep => 'Langkah berikutnya';
 
   @override
+  String get pausedGetReady => 'Dijeda · bersiap untuk langkah berikutnya';
+
+  @override
+  String startStep(int n) {
+    return 'Mulai langkah $n';
+  }
+
+  @override
+  String get recordingPausedBadge => 'Dijeda';
+
+  @override
   String get finishRecording => 'Selesai';
 
   @override
