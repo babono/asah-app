@@ -9,12 +9,20 @@ import '../features/ai_check/ai_check_repository.dart';
 import '../features/area/dashboard_repository.dart';
 import '../features/checklists/checklist_repository.dart';
 import '../features/issues/issue_repository.dart';
+import '../features/mentorship/practical_score_screen.dart';
 import '../features/notifications/notifications_repository.dart';
 import '../features/sync/sync_service.dart';
 
 /// Tables whose changes refresh screens. Realtime applies RLS, so each person
 /// only hears about rows they can read; the event is only a "reload" signal.
-const liveTables = ['checklist_runs', 'issues', 'issue_events', 'ai_photo_checks', 'notifications'];
+const liveTables = [
+  'checklist_runs',
+  'issues',
+  'issue_events',
+  'ai_photo_checks',
+  'ai_practical_checks',
+  'notifications',
+];
 
 /// The data each table feeds. Invalidating a family reloads every open copy;
 /// screens keep showing the old data until the new data arrives (no spinner).
@@ -38,6 +46,8 @@ void refreshFor(Ref ref, String table) {
     case 'ai_photo_checks':
       ref.invalidate(aiChecksProvider);
       ref.invalidate(aiCheckProvider);
+    case 'ai_practical_checks':
+      ref.invalidate(practicalScoreProvider);
     case 'notifications':
       ref.invalidate(notificationsProvider);
       ref.invalidate(unreadCountProvider);
