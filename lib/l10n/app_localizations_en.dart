@@ -1654,4 +1654,72 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aiPhotoUnclearHint =>
       'A photo looks unclear. Retake it if you can.';
+
+  @override
+  String get howToRecord => 'How to record';
+
+  @override
+  String get exampleFraming => 'Example of the right framing';
+
+  @override
+  String get recordingStepsHint =>
+      'While recording, tap Next when you start each step:';
+
+  @override
+  String get keepInFrame => 'Keep everything inside the frame';
+
+  @override
+  String get startRecording => 'Start recording';
+
+  @override
+  String stepOf(int n, int total) {
+    return 'Step $n of $total';
+  }
+
+  @override
+  String get nextStep => 'Next step';
+
+  @override
+  String get finishRecording => 'Finish';
+
+  @override
+  String get stopRecording => 'Stop';
+
+  @override
+  String recordAtLeast(int seconds) {
+    return 'Keep going: record at least $seconds seconds';
+  }
+
+  @override
+  String get discardRecording => 'Discard this recording?';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get cameraUnavailable => 'The camera could not start.';
+
+  @override
+  String get useSystemCamera => 'Use the phone camera';
+
+  @override
+  String get aiChecking =>
+      'The AI is still checking this video. Its suggestions appear here when ready.';
+
+  @override
+  String get aiYouDecide =>
+      'AI suggestions (trial) are shown under each line. They are only a hint: you decide.';
+
+  @override
+  String get aiVideoUnclear =>
+      'The AI could not see this video clearly enough to suggest anything.';
+
+  @override
+  String get aiPass => 'AI: pass';
+
+  @override
+  String get aiRedo => 'AI: redo';
+
+  @override
+  String get aiUnsure => 'AI: not sure';
 }

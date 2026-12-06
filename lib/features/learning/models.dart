@@ -230,6 +230,7 @@ class PracticalSubmission {
     this.scores = const [],
     this.moduleTitle,
     this.moduleVersionId,
+    this.stepMarks = const [],
   });
 
   final String id;
@@ -245,8 +246,11 @@ class PracticalSubmission {
   final String? moduleTitle;
   final String? moduleVersionId;
 
+  /// When the trainee started each guide step, in seconds into the video.
+  final List<StepMark> stepMarks;
+
   static const select = 'id, assignment_id, user_id, media_file_id, submitted_at, status, scored_by, scored_at, '
-      'feedback, practical_scores(criterion_id, result, note), '
+      'feedback, step_marks, practical_scores(criterion_id, result, note), '
       'module_assignments(module_version_id, module_versions(title))';
 
   factory PracticalSubmission.fromJson(Map<String, dynamic> j) {
@@ -266,8 +270,90 @@ class PracticalSubmission {
           .toList(),
       moduleVersionId: a?['module_version_id'] as String?,
       moduleTitle: (a?['module_versions'] as Map?)?['title'] as String?,
+      stepMarks: ((j['step_marks'] as List?) ?? [])
+          .map((m) => StepMark(m['key'] as String, (m['at'] as num).toDouble()))
+          .toList(),
     );
   }
+}
+
+class StepMark {
+  const StepMark(this.key, this.at);
+  final String key;
+
+  /// Seconds into the video.
+  final double at;
+
+  Map<String, dynamic> toJson() => {'key': key, 'at': (at * 10).round() / 10};
+}
+
+/// How a practical test should be filmed (module_versions.practical_guide):
+/// the camera setup, an example of the framing, and the steps the trainee
+/// goes through while recording.
+class PracticalGuide {
+  const PracticalGuide({this.setup, this.exampleMediaId, this.steps = const [], this.minSeconds, this.maxSeconds});
+  final String? setup;
+  final String? exampleMediaId;
+  final List<GuideStep> steps;
+  final int? minSeconds;
+  final int? maxSeconds;
+
+  bool get isEmpty => (setup == null || setup!.trim().isEmpty) && exampleMediaId == null && steps.isEmpty;
+
+  static PracticalGuide? fromJson(Object? j) {
+    if (j is! Map) return null;
+    return PracticalGuide(
+      setup: j['setup'] as String?,
+      exampleMediaId: j['example_media_id'] as String?,
+      steps: ((j['steps'] as List?) ?? [])
+          .whereType<Map>()
+          .where((st) => st['key'] is String && st['title'] is String)
+          .map((st) => GuideStep(st['key'] as String, st['title'] as String, st['hint'] as String?))
+          .toList(),
+      minSeconds: (j['min_seconds'] as num?)?.toInt(),
+      maxSeconds: (j['max_seconds'] as num?)?.toInt(),
+    );
+  }
+}
+
+class GuideStep {
+  const GuideStep(this.key, this.title, this.hint);
+  final String key;
+  final String title;
+  final String? hint;
+}
+
+/// The AI's suggestion for one rubric line (shadow mode: the mentor decides).
+class AiLine {
+  const AiLine({required this.verdict, this.atSeconds, this.note});
+  final String verdict; // pass | redo | unsure
+  final double? atSeconds;
+  final String? note;
+}
+
+/// ai_practical_checks row for a submission.
+class AiPracticalCheck {
+  const AiPracticalCheck({required this.status, this.videoUsable, this.lines = const {}});
+  final String status; // queued | running | done | failed | skipped
+  final bool? videoUsable;
+  final Map<String, AiLine> lines; // by rubric criterion id
+
+  bool get pending => status == 'queued' || status == 'running';
+
+  static const select = 'status, video_usable, results, created_at';
+
+  factory AiPracticalCheck.fromJson(Map<String, dynamic> j) => AiPracticalCheck(
+        status: j['status'] as String,
+        videoUsable: j['video_usable'] as bool?,
+        lines: {
+          for (final r in ((j['results'] as List?) ?? []).whereType<Map>())
+            r['criterion_id'] as String: AiLine(
+              verdict: r['verdict'] as String,
+              atSeconds: (r['at_seconds'] as num?)?.toDouble(),
+              note: (r['note'] as String?)?.trim().isEmpty ?? true ? null : r['note'] as String,
+            ),
+        },
+      );
 }
 
 class ModuleDetail {
@@ -284,6 +370,7 @@ class ModuleDetail {
     this.pathLength,
     this.pathName,
     this.certificateValidDays,
+    this.guide,
   });
 
   final Assignment assignment;
@@ -298,6 +385,7 @@ class ModuleDetail {
   final int? pathLength;
   final String? pathName;
   final int? certificateValidDays;
+  final PracticalGuide? guide;
 
   bool get contentDone => blocks.every((b) => completedBlockIds.contains(b.id));
   bool get quizPassed => attempts.any((a) => a.passed == true);

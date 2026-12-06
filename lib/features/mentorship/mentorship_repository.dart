@@ -137,6 +137,24 @@ class MentorshipRepository {
   Future<PracticalSubmission> submission(String id) async => PracticalSubmission.fromJson(
       await _db.from('practical_submissions').select(PracticalSubmission.select).eq('id', id).single());
 
+  /// The AI's suggestion per rubric line, null when the test has no AI lines.
+  Future<AiPracticalCheck?> aiCheck(String submissionId) async {
+    final row = await _db
+        .from('ai_practical_checks')
+        .select(AiPracticalCheck.select)
+        .eq('submission_id', submissionId)
+        .order('created_at', ascending: false)
+        .limit(1)
+        .maybeSingle();
+    return row == null ? null : AiPracticalCheck.fromJson(row);
+  }
+
+  /// Guide steps of the module version, to name the step marks.
+  Future<PracticalGuide?> guide(String moduleVersionId) async {
+    final row = await _db.from('module_versions').select('practical_guide').eq('id', moduleVersionId).maybeSingle();
+    return PracticalGuide.fromJson(row?['practical_guide']);
+  }
+
   Future<List<RubricCriterion>> rubric(String moduleVersionId) async {
     final rows = await _db
         .from('rubric_criteria')
