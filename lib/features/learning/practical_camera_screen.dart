@@ -25,7 +25,8 @@ class UseSystemCamera {
 /// shows the setup and a frame to keep everything inside; while recording, the
 /// current step of the guide with a Next button, so the video can be judged
 /// step by step (the AI looks at each step's part of the video; the mentor
-/// can jump to it).
+/// can jump to it). Between steps the recording pauses so the trainee can get
+/// ready; the pause is not in the video and the step times stay in video time.
 ///
 /// Pops with a [GuidedRecording], a [UseSystemCamera], or null (closed).
 class PracticalCameraScreen extends StatefulWidget {
@@ -36,7 +37,7 @@ class PracticalCameraScreen extends StatefulWidget {
   State<PracticalCameraScreen> createState() => _PracticalCameraScreenState();
 }
 
-enum _Phase { starting, ready, countdown, recording, stopping }
+enum _Phase { starting, ready, countdown, recording, between, stopping }
 
 class _PracticalCameraScreenState extends State<PracticalCameraScreen> {
   CameraController? _camera;
@@ -47,6 +48,11 @@ class _PracticalCameraScreenState extends State<PracticalCameraScreen> {
   Timer? _ticker;
   int _step = 0;
   final _marks = <StepMark>[];
+
+  /// Whether the camera really paused between steps. If pausing failed the
+  /// video (and the clock) kept running, so the step still starts at the
+  /// clock's time.
+  bool _paused = false;
 
   List<GuideStep> get _steps => widget.guide.steps;
   int get _minSeconds => widget.guide.minSeconds ?? 0;
@@ -81,7 +87,10 @@ class _PracticalCameraScreenState extends State<PracticalCameraScreen> {
     }
   }
 
+  /// 3-2-1, then starts the recording, or resumes it after a pause between
+  /// steps.
   Future<void> _countIn() async {
+    final resume = _phase == _Phase.between;
     setState(() {
       _phase = _Phase.countdown;
       _countdown = 3;
@@ -92,6 +101,10 @@ class _PracticalCameraScreenState extends State<PracticalCameraScreen> {
       await Future<void>.delayed(const Duration(seconds: 1));
     }
     if (!mounted || _phase != _Phase.countdown) return;
+    if (resume) {
+      await _resumeStep();
+      return;
+    }
     try {
       await _camera!.startVideoRecording();
     } catch (e) {
@@ -116,20 +129,48 @@ class _PracticalCameraScreenState extends State<PracticalCameraScreen> {
     if (mounted) setState(() => _phase = _Phase.recording);
   }
 
-  void _next() {
+  /// Ends the current step: pauses the recording and shows the next step so
+  /// the trainee can get ready; [_countIn] resumes it.
+  Future<void> _next() async {
     if (_step + 1 >= _steps.length) {
-      _finish();
+      await _finish();
       return;
     }
+    if (_phase != _Phase.recording) return;
     HapticFeedback.selectionClick();
+    // Show the pause straight away; the camera catches up.
+    setState(() => _phase = _Phase.between);
+    try {
+      await _camera!.pauseVideoRecording();
+      _clock.stop();
+      _paused = true;
+    } catch (_) {
+      _paused = false; // Keeps recording; the step starts when they resume.
+    }
+    if (mounted) setState(() => _step++);
+  }
+
+  Future<void> _resumeStep() async {
+    if (_paused) {
+      try {
+        await _camera!.resumeVideoRecording();
+      } catch (e) {
+        if (mounted) setState(() => _error = '$e');
+        return;
+      }
+      _clock.start();
+      _paused = false;
+    }
+    if (!mounted) return;
     setState(() {
-      _step++;
       _marks.add(StepMark(_steps[_step].key, _clock.elapsedMilliseconds / 1000));
+      _phase = _Phase.recording;
     });
   }
 
   Future<void> _finish({bool force = false}) async {
-    if (_phase != _Phase.recording) return;
+    // Forced (time is up) can also happen while paused if pausing failed.
+    if (_phase != _Phase.recording && !(force && _phase == _Phase.between)) return;
     if (!force && _elapsed < _minSeconds) {
       showSnack(context, context.l10n.recordAtLeast(_minSeconds), error: true);
       return;
@@ -146,7 +187,7 @@ class _PracticalCameraScreenState extends State<PracticalCameraScreen> {
   }
 
   Future<void> _close() async {
-    if (_phase == _Phase.recording || _phase == _Phase.countdown) {
+    if (_phase == _Phase.recording || _phase == _Phase.countdown || _phase == _Phase.between) {
       final l10n = context.l10n;
       final discard = await confirmDialog(context, title: l10n.discardRecording, confirm: l10n.discard);
       if (!discard || !mounted) return;
@@ -210,8 +251,11 @@ class _PracticalCameraScreenState extends State<PracticalCameraScreen> {
                                 alignment: Alignment.topLeft,
                                 child: _RoundIcon(icon: Icons.close, label: l10n.cancel, onTap: _close),
                               ),
-                              if (_phase == _Phase.recording || _phase == _Phase.stopping)
-                                Align(alignment: Alignment.topCenter, child: _RecBadge(_time(_elapsed))),
+                              if (_phase == _Phase.recording || _phase == _Phase.stopping || _step > 0)
+                                Align(
+                                  alignment: Alignment.topCenter,
+                                  child: _RecBadge(_time(_elapsed), paused: _phase == _Phase.between || _phase == _Phase.countdown ? l10n.recordingPausedBadge : null),
+                                ),
                               Align(alignment: Alignment.bottomCenter, child: _controls(l10n)),
                             ],
                           ),
@@ -259,6 +303,18 @@ class _PracticalCameraScreenState extends State<PracticalCameraScreen> {
           title: step.title,
           body: step.hint,
           action: FilledButton(onPressed: _next, child: Text(last ? l10n.finishRecording : l10n.nextStep)),
+        );
+      case _Phase.between:
+        final step = _steps[_step];
+        return _Panel(
+          eyebrow: '${l10n.pausedGetReady} · ${l10n.stepOf(_step + 1, _steps.length)}',
+          title: step.title,
+          body: step.hint,
+          action: FilledButton.icon(
+            onPressed: _countIn,
+            icon: const Icon(Icons.fiber_manual_record, color: Colors.redAccent),
+            label: Text(l10n.startStep(_step + 1)),
+          ),
         );
     }
   }
@@ -308,15 +364,24 @@ class _Panel extends StatelessWidget {
 }
 
 class _RecBadge extends StatelessWidget {
-  const _RecBadge(this.time);
+  const _RecBadge(this.time, {this.paused});
   final String time;
+
+  /// Label shown instead of the red dot while the recording is paused.
+  final String? paused;
 
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(999)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.circle, size: 10, color: Colors.redAccent),
+          if (paused == null)
+            const Icon(Icons.circle, size: 10, color: Colors.redAccent)
+          else ...[
+            const Icon(Icons.pause, size: 14, color: Colors.white),
+            const SizedBox(width: 4),
+            Text(paused!, style: const TextStyle(color: Colors.white)),
+          ],
           const SizedBox(width: 6),
           Text(time, style: const TextStyle(color: Colors.white, fontFeatures: [FontFeature.tabularFigures()])),
         ]),

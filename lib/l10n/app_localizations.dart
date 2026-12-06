@@ -2792,6 +2792,24 @@ abstract class AppLocalizations {
   /// **'Next step'**
   String get nextStep;
 
+  /// No description provided for @pausedGetReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused · get ready for the next step'**
+  String get pausedGetReady;
+
+  /// No description provided for @startStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Start step {n}'**
+  String startStep(int n);
+
+  /// No description provided for @recordingPausedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get recordingPausedBadge;
+
   /// No description provided for @finishRecording.
   ///
   /// In en, this message translates to:
