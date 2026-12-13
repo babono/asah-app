@@ -21,7 +21,8 @@ class UseSystemCamera {
   const UseSystemCamera();
 }
 
-/// Full-screen, landscape recorder for a practical test. Before recording it
+/// Full-screen, portrait recorder for a practical test (the phone stands
+/// upright so the whole body fits). Before recording it
 /// shows the setup and a frame to keep everything inside; while recording, the
 /// current step of the guide with a Next button, so the video can be judged
 /// step by step (the AI looks at each step's part of the video; the mentor
@@ -62,7 +63,7 @@ class _PracticalCameraScreenState extends State<PracticalCameraScreen> {
   @override
   void initState() {
     super.initState();
-    SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight]);
+    SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
     _start();
   }
 
@@ -74,6 +75,10 @@ class _PracticalCameraScreenState extends State<PracticalCameraScreen> {
       // 720p is plenty for the mentor and the AI, and keeps uploads small.
       final c = CameraController(back, ResolutionPreset.high, enableAudio: true);
       await c.initialize();
+      // Record upright even if the phone is tilted while standing on a shelf.
+      try {
+        await c.lockCaptureOrientation(DeviceOrientation.portraitUp);
+      } catch (_) {}
       if (!mounted) {
         await c.dispose();
         return;
@@ -233,7 +238,7 @@ class _PracticalCameraScreenState extends State<PracticalCameraScreen> {
                       // Framing guide: everything the mentor needs to see stays inside.
                       IgnorePointer(
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 64, vertical: 28),
+                          padding: const EdgeInsets.fromLTRB(20, 72, 20, 200),
                           child: DecoratedBox(
                             decoration: BoxDecoration(
                               border: Border.all(color: Colors.white.withValues(alpha: 0.7), width: 1.5),
@@ -332,31 +337,21 @@ class _Panel extends StatelessWidget {
     final hasText = title != null || (body != null && body!.trim().isNotEmpty);
     return Container(
       constraints: const BoxConstraints(maxWidth: 640),
-      padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(16)),
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (hasText)
-            Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (eyebrow != null)
-                    Text(eyebrow!, style: const TextStyle(fontSize: 12, color: Colors.white70, fontWeight: FontWeight.w600)),
-                  if (title != null)
-                    Text(title!, style: const TextStyle(fontSize: 17, color: Colors.white, fontWeight: FontWeight.w700)),
-                  if (body != null && body!.trim().isNotEmpty)
-                    Text(body!, maxLines: 3, overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 13, color: Colors.white70)),
-                ],
-              ),
-            )
-          else
-            const Spacer(),
-          const SizedBox(width: 12),
-          // The app theme makes buttons full width; in a row they need a width.
-          SizedBox(width: 200, child: action),
+          if (eyebrow != null)
+            Text(eyebrow!, style: const TextStyle(fontSize: 12, color: Colors.white70, fontWeight: FontWeight.w600)),
+          if (title != null)
+            Text(title!, style: const TextStyle(fontSize: 17, color: Colors.white, fontWeight: FontWeight.w700)),
+          if (body != null && body!.trim().isNotEmpty)
+            Text(body!, maxLines: 4, overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 13, color: Colors.white70)),
+          if (hasText) const SizedBox(height: 10),
+          action,
         ],
       ),
     );
@@ -416,11 +411,14 @@ class _Unavailable extends StatelessWidget {
         const SizedBox(height: 8),
         Text(l10n.cameraUnavailable, style: const TextStyle(color: Colors.white)),
         const SizedBox(height: 16),
-        Row(mainAxisSize: MainAxisSize.min, children: [
-          SizedBox(width: 160, child: OutlinedButton(onPressed: onClose, child: Text(l10n.cancel))),
-          const SizedBox(width: 12),
-          SizedBox(width: 260, child: FilledButton(onPressed: onFallback, child: Text(l10n.useSystemCamera))),
-        ]),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            FilledButton(onPressed: onFallback, child: Text(l10n.useSystemCamera)),
+            const SizedBox(height: 8),
+            OutlinedButton(onPressed: onClose, child: Text(l10n.cancel)),
+          ]),
+        ),
       ]),
     );
   }
