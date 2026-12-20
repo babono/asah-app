@@ -193,20 +193,26 @@ class QuizAttempt {
 }
 
 class RubricCriterion {
-  const RubricCriterion({required this.id, required this.title, this.description, required this.sort});
+  const RubricCriterion({required this.id, required this.title, this.description, required this.sort, this.step});
   final String id;
   final String title;
   final String? description;
   final int sort;
+
+  /// Key of the guide step this line is judged on (rubric_criteria.ai_step);
+  /// null when it is about the whole video.
+  final String? step;
 
   factory RubricCriterion.fromJson(Map<String, dynamic> j) => RubricCriterion(
         id: j['id'] as String,
         title: j['title'] as String,
         description: j['description'] as String?,
         sort: (j['sort'] as int?) ?? 0,
+        step: j['ai_step'] as String?,
       );
 
-  Map<String, dynamic> toJson() => {'id': id, 'title': title, 'description': description, 'sort': sort};
+  Map<String, dynamic> toJson() =>
+      {'id': id, 'title': title, 'description': description, 'sort': sort, 'ai_step': step};
 }
 
 class PracticalScore {
@@ -308,7 +314,8 @@ class PracticalGuide {
       steps: ((j['steps'] as List?) ?? [])
           .whereType<Map>()
           .where((st) => st['key'] is String && st['title'] is String)
-          .map((st) => GuideStep(st['key'] as String, st['title'] as String, st['hint'] as String?))
+          .map((st) => GuideStep(st['key'] as String, st['title'] as String, st['hint'] as String?,
+              cue: st['cue'] as String?))
           .toList(),
       minSeconds: (j['min_seconds'] as num?)?.toInt(),
       maxSeconds: (j['max_seconds'] as num?)?.toInt(),
@@ -317,10 +324,18 @@ class PracticalGuide {
 }
 
 class GuideStep {
-  const GuideStep(this.key, this.title, this.hint);
+  const GuideStep(this.key, this.title, this.hint, {this.cue});
   final String key;
   final String title;
+
+  /// Full instructions for the step.
   final String? hint;
+
+  /// One short line to glance at while doing the step.
+  final String? cue;
+
+  /// What to show mid-action: the cue, or the full hint when there is none.
+  String? get short => (cue != null && cue!.trim().isNotEmpty) ? cue : hint;
 }
 
 /// The AI's suggestion for one rubric line (shadow mode: the mentor decides).
