@@ -9,14 +9,15 @@ import 'package:video_player/video_player.dart';
 import '../../core/l10n/l10n.dart';
 import '../../core/media/camera.dart';
 import '../../core/media/media_repository.dart';
-import '../../core/media/media_widgets.dart';
 import '../../core/offline/connectivity.dart';
+import '../../core/offline/local_store.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/errors.dart';
 import '../../core/widgets/widgets.dart';
 import 'learning_repository.dart';
 import 'models.dart';
 import 'practical_camera_screen.dart';
+import 'practical_guide_sheet.dart';
 
 /// Trainee records the practical test in the app; the mentor scores it (T3).
 class PracticalRecordScreen extends ConsumerStatefulWidget {
@@ -33,11 +34,35 @@ class _PracticalRecordScreenState extends ConsumerState<PracticalRecordScreen> {
   VideoPlayerController? _preview;
   bool _uploading = false;
   double _progress = 0;
+  bool _guideChecked = false;
 
   @override
   void dispose() {
     _preview?.dispose();
     super.dispose();
+  }
+
+  /// Opens the swipeable guide; recording starts if the trainee taps
+  /// "Start recording" on its last card.
+  Future<void> _openGuide() async {
+    final d = ref.read(moduleDetailProvider(widget.assignmentId)).value;
+    final guide = d?.guide;
+    if (guide == null || guide.isEmpty) return;
+    final start = await showPracticalGuide(context, guide: guide, rubric: d?.rubric ?? const []);
+    if (start && mounted && !_uploading) await _record();
+  }
+
+  /// The guide opens by itself the first time a trainee opens this test.
+  void _maybeAutoOpenGuide(PracticalGuide? guide) {
+    if (_guideChecked || guide == null || guide.isEmpty) return;
+    _guideChecked = true;
+    final store = ref.read(localStoreProvider);
+    final key = 'guide_seen:${widget.assignmentId}';
+    if (store.getString(key) != null) return;
+    store.setString(key, '1');
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _openGuide();
+    });
   }
 
   /// Guided in-app recorder (setup, frame, steps with Next); the phone's own
@@ -98,6 +123,7 @@ class _PracticalRecordScreenState extends ConsumerState<PracticalRecordScreen> {
     final detail = ref.watch(moduleDetailProvider(widget.assignmentId));
     final online = ref.watch(isOnlineProvider).value ?? true;
     final c = _preview;
+    if (detail.hasValue) _maybeAutoOpenGuide(detail.value?.guide);
 
     return Scaffold(
       appBar: AppBar(title: TwoLineTitle(l10n.practicalTest, detail.value?.assignment.title)),
@@ -127,7 +153,7 @@ class _PracticalRecordScreenState extends ConsumerState<PracticalRecordScreen> {
           ),
           const SizedBox(height: 16),
           if (detail.value?.guide case final guide? when !guide.isEmpty) ...[
-            _GuideCard(guide: guide),
+            _GuideEntry(steps: guide.steps.length, onTap: _openGuide),
             const SizedBox(height: 16),
           ],
           AppCard(
@@ -203,67 +229,40 @@ class _PracticalRecordScreenState extends ConsumerState<PracticalRecordScreen> {
   }
 }
 
-/// How to film the test: the setup, an example of the framing and the steps
-/// the recorder will walk through.
-class _GuideCard extends StatelessWidget {
-  const _GuideCard({required this.guide});
-  final PracticalGuide guide;
+/// Reopens the swipeable "How to record" cards.
+class _GuideEntry extends StatelessWidget {
+  const _GuideEntry({required this.steps, required this.onTap});
+  final int steps;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return AppCard(
       radius: 16,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      onTap: onTap,
+      child: Row(
         children: [
-          Text(l10n.howToRecord, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-          if (guide.setup != null && guide.setup!.trim().isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Row(
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(color: AppColors.primarySoft, borderRadius: BorderRadius.circular(12)),
+            child: Icon(Icons.style_outlined, color: AppColors.primary),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.videocam_outlined, size: 18, color: AppColors.primary),
-                const SizedBox(width: 10),
-                Expanded(child: Text(guide.setup!, style: const TextStyle(fontSize: 14, height: 1.4))),
+                Text(l10n.howToRecord, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                Text(
+                  steps > 0 ? l10n.guideEntrySubtitle(steps) : l10n.guideEntrySubtitleNoSteps,
+                  style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                ),
               ],
             ),
-          ],
-          if (guide.exampleMediaId != null) ...[
-            const SizedBox(height: 12),
-            MediaImage(guide.exampleMediaId!, height: 160, caption: l10n.exampleFraming),
-          ],
-          if (guide.steps.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Text(l10n.recordingStepsHint, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
-            const SizedBox(height: 6),
-            for (final (i, st) in guide.steps.indexed)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 5),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CircleAvatar(
-                      radius: 11,
-                      backgroundColor: AppColors.primarySoft,
-                      child: Text('${i + 1}',
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(st.title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-                          if (st.hint != null)
-                            Text(st.hint!, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-          ],
+          ),
+          Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
         ],
       ),
     );

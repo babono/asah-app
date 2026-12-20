@@ -306,7 +306,7 @@ class _PracticalCameraScreenState extends State<PracticalCameraScreen> {
         return _Panel(
           eyebrow: l10n.stepOf(_step + 1, _steps.length),
           title: step.title,
-          body: step.hint,
+          body: step.short,
           action: FilledButton(onPressed: _next, child: Text(last ? l10n.finishRecording : l10n.nextStep)),
         );
       case _Phase.between:
@@ -314,7 +314,7 @@ class _PracticalCameraScreenState extends State<PracticalCameraScreen> {
         return _Panel(
           eyebrow: '${l10n.pausedGetReady} · ${l10n.stepOf(_step + 1, _steps.length)}',
           title: step.title,
-          body: step.hint,
+          body: step.short,
           action: FilledButton.icon(
             onPressed: _countIn,
             icon: const Icon(Icons.fiber_manual_record, color: Colors.redAccent),

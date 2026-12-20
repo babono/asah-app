@@ -2887,6 +2887,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AI: not sure'**
   String get aiUnsure;
+
+  /// No description provided for @guideNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get guideNext;
+
+  /// No description provided for @guideBeforeYouStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start'**
+  String get guideBeforeYouStart;
+
+  /// No description provided for @guideSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up the camera'**
+  String get guideSetupTitle;
+
+  /// No description provided for @mentorChecksHere.
+  ///
+  /// In en, this message translates to:
+  /// **'What your mentor checks here'**
+  String get mentorChecksHere;
+
+  /// No description provided for @guideReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to record'**
+  String get guideReadyTitle;
+
+  /// No description provided for @guideReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The recorder shows one step at a time. Tap Next as you start each step; the recording pauses in between so you can get ready.'**
+  String get guideReadyBody;
+
+  /// No description provided for @guideReadyBodyNoSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the whole test in one go, keeping everything inside the frame.'**
+  String get guideReadyBodyNoSteps;
+
+  /// No description provided for @guideEntrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} steps · swipe through before you record'**
+  String guideEntrySubtitle(int n);
+
+  /// No description provided for @guideEntrySubtitleNoSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera setup · read before you record'**
+  String get guideEntrySubtitleNoSteps;
 }
 
 class _AppLocalizationsDelegate

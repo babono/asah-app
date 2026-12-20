@@ -464,5 +464,14 @@
   "aiVideoUnclear": "AI tidak bisa melihat video ini dengan cukup jelas untuk memberi saran.",
   "aiPass": "AI: lulus",
   "aiRedo": "AI: ulang",
-  "aiUnsure": "AI: ragu"
+  "aiUnsure": "AI: ragu",
+  "guideNext": "Berikutnya",
+  "guideBeforeYouStart": "Sebelum mulai",
+  "guideSetupTitle": "Siapkan kamera",
+  "mentorChecksHere": "Yang dinilai mentor di langkah ini",
+  "guideReadyTitle": "Siap merekam",
+  "guideReadyBody": "Perekam menampilkan satu langkah setiap kali. Ketuk Berikutnya saat mulai tiap langkah; rekaman dijeda di antaranya supaya kamu bisa bersiap.",
+  "guideReadyBodyNoSteps": "Rekam seluruh tes sekaligus, pastikan semuanya ada di dalam bingkai.",
+  "guideEntrySubtitle": "{n} langkah · geser sebelum merekam",
+  "guideEntrySubtitleNoSteps": "Posisi kamera · baca sebelum merekam"
 }

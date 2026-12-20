@@ -1733,4 +1733,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiUnsure => 'AI: not sure';
+
+  @override
+  String get guideNext => 'Next';
+
+  @override
+  String get guideBeforeYouStart => 'Before you start';
+
+  @override
+  String get guideSetupTitle => 'Set up the camera';
+
+  @override
+  String get mentorChecksHere => 'What your mentor checks here';
+
+  @override
+  String get guideReadyTitle => 'Ready to record';
+
+  @override
+  String get guideReadyBody =>
+      'The recorder shows one step at a time. Tap Next as you start each step; the recording pauses in between so you can get ready.';
+
+  @override
+  String get guideReadyBodyNoSteps =>
+      'Record the whole test in one go, keeping everything inside the frame.';
+
+  @override
+  String guideEntrySubtitle(int n) {
+    return '$n steps · swipe through before you record';
+  }
+
+  @override
+  String get guideEntrySubtitleNoSteps =>
+      'Camera setup · read before you record';
 }

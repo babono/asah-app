@@ -1641,4 +1641,36 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aiUnsure => 'AI: ragu';
+
+  @override
+  String get guideNext => 'Berikutnya';
+
+  @override
+  String get guideBeforeYouStart => 'Sebelum mulai';
+
+  @override
+  String get guideSetupTitle => 'Siapkan kamera';
+
+  @override
+  String get mentorChecksHere => 'Yang dinilai mentor di langkah ini';
+
+  @override
+  String get guideReadyTitle => 'Siap merekam';
+
+  @override
+  String get guideReadyBody =>
+      'Perekam menampilkan satu langkah setiap kali. Ketuk Berikutnya saat mulai tiap langkah; rekaman dijeda di antaranya supaya kamu bisa bersiap.';
+
+  @override
+  String get guideReadyBodyNoSteps =>
+      'Rekam seluruh tes sekaligus, pastikan semuanya ada di dalam bingkai.';
+
+  @override
+  String guideEntrySubtitle(int n) {
+    return '$n langkah · geser sebelum merekam';
+  }
+
+  @override
+  String get guideEntrySubtitleNoSteps =>
+      'Posisi kamera · baca sebelum merekam';
 }

@@ -128,7 +128,7 @@ class LearningRepository {
             .select('id, score_pct, passed, submitted_at, started_at')
             .eq('assignment_id', assignmentId)
             .order('started_at', ascending: false),
-        _db.from('rubric_criteria').select('id, title, description, sort').eq('module_version_id', v).order('sort', ascending: true),
+        _db.from('rubric_criteria').select('id, title, description, sort, ai_step').eq('module_version_id', v).order('sort', ascending: true),
         _db
             .from('practical_submissions')
             .select(PracticalSubmission.select)

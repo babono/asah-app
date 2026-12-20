@@ -1145,5 +1145,15 @@
   "aiVideoUnclear": "The AI could not see this video clearly enough to suggest anything.",
   "aiPass": "AI: pass",
   "aiRedo": "AI: redo",
-  "aiUnsure": "AI: not sure"
+  "aiUnsure": "AI: not sure",
+  "guideNext": "Next",
+  "guideBeforeYouStart": "Before you start",
+  "guideSetupTitle": "Set up the camera",
+  "mentorChecksHere": "What your mentor checks here",
+  "guideReadyTitle": "Ready to record",
+  "guideReadyBody": "The recorder shows one step at a time. Tap Next as you start each step; the recording pauses in between so you can get ready.",
+  "guideReadyBodyNoSteps": "Record the whole test in one go, keeping everything inside the frame.",
+  "guideEntrySubtitle": "{n} steps · swipe through before you record",
+  "guideEntrySubtitleNoSteps": "Camera setup · read before you record",
+  "@guideEntrySubtitle": {"placeholders": {"n": {"type": "int"}}}
 }
