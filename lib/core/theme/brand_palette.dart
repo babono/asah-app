@@ -156,44 +156,46 @@ class BrandPalette {
   /// Brand ornaments on: seal, characters beside section titles, brand avatars.
   bool get ornate => seal != null;
 
-  /// Palette from the ASAH design canvas.
+  /// Default look (sign-in, HQ, area managers): the PT Juta Berlian colour
+  /// guideline (December 2026). Plum is for what you can tap or where you
+  /// are; loss / gain / warning colours only for status; IBM Plex Sans.
   static const asah = BrandPalette(
     brightness: Brightness.light,
-    primary: Color(0xFF0E5A4B),
-    primaryDark: Color(0xFF0A4338),
-    primarySoft: Color(0xFFE3EFEA),
+    primary: Color(0xFF9B295F), // Plum
+    primaryDark: Color(0xFF7F204A), // Deep plum
+    primarySoft: Color(0xFFF8EBF1), // Soft plum
     onPrimary: Colors.white,
-    onPrimaryMuted: Color(0xFFCFE3DC),
-    accent: Color(0xFFF4B860),
-    onAccent: Color(0xFF3D2A08),
-    hero: Color(0xFF0E5A4B),
+    onPrimaryMuted: Color(0xFFF0D3E0),
+    accent: Color(0xFFC4A36F), // Gold (only on plum / as a fill; never under white text)
+    onAccent: Color(0xFF2B1722),
+    hero: Color(0xFF7F204A),
     onHero: Colors.white,
-    background: Color(0xFFF6F5F1),
-    surface: Color(0xFFFFFFFF),
-    surfaceSunken: Color(0xFFFAFAF7),
+    background: Color(0xFFF8F6F7), // Page
+    surface: Color(0xFFFFFFFF), // Surface
+    surfaceSunken: Color(0xFFFBF9FA),
     navBar: Color(0xFFFFFFFF),
-    border: Color(0xFFE4E2DC),
-    divider: Color(0xFFEDEBE5),
-    track: Color(0xFFEDEBE5),
-    inputBorder: Color(0xFFD6D3CC),
-    dashed: Color(0xFFA9AEA9),
-    text: Color(0xFF1A1D1B),
-    textStrong: Color(0xFF3A403D),
-    textSecondary: Color(0xFF5B615E),
-    textMuted: Color(0xFF6B716E),
-    icon: Color(0xFF8A8F8C),
-    info: Color(0xFF1D4F86),
-    infoSoft: Color(0xFFEAF1F8),
-    warning: Color(0xFF92400E),
-    warningSoft: Color(0xFFFDF0DC),
-    danger: Color(0xFFB42318),
-    dangerDark: Color(0xFF8F1C13),
-    dangerSoft: Color(0xFFFDECEA),
-    dangerBorder: Color(0xFFF3C4BE),
-    belowTarget: Color(0xFFC2410C),
-    videoBackground: Color(0xFF1F2A26),
-    photoPlaceholder: Color(0xFFDCD9D1),
-    bodyFont: 'Plus Jakarta Sans',
+    border: Color(0xFFE3DADE), // Line
+    divider: Color(0xFFEDE6E9),
+    track: Color(0xFFEDE6E9),
+    inputBorder: Color(0xFFD6CAD0),
+    dashed: Color(0xFFA8979F),
+    text: Color(0xFF2B1722), // Ink
+    textStrong: Color(0xFF3F2A35),
+    textSecondary: Color(0xFF6C5A64), // Muted
+    textMuted: Color(0xFF6C5A64),
+    icon: Color(0xFF8A7882),
+    info: Color(0xFF7F204A),
+    infoSoft: Color(0xFFF8EBF1), // Soft plum: info notes
+    warning: Color(0xFF7D5A12),
+    warningSoft: Color(0xFFF8F0DC),
+    danger: Color(0xFFB93A0A), // Loss / error
+    dangerDark: Color(0xFF8E2C07),
+    dangerSoft: Color(0xFFFDEBE2),
+    dangerBorder: Color(0xFFF2C6B2),
+    belowTarget: Color(0xFFB93A0A),
+    videoBackground: Color(0xFF2B1722),
+    photoPlaceholder: Color(0xFFE3DADE),
+    bodyFont: 'IBM Plex Sans',
   );
 
   /// YUME "Sumi & Kin" (墨と金): ink-black ground, gold for brand and action,
