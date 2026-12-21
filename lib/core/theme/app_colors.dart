@@ -49,6 +49,8 @@ class AppColors {
   static Color get dangerSoft => _p.dangerSoft;
   static Color get dangerBorder => _p.dangerBorder;
   static Color get belowTarget => _p.belowTarget;
+  static Color get success => _p.success;
+  static Color get successSoft => _p.successSoft;
 
   static Color get videoBackground => _p.videoBackground;
   static Color get photoPlaceholder => _p.photoPlaceholder;

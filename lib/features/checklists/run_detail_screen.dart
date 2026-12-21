@@ -112,7 +112,7 @@ class RunDetailScreen extends ConsumerWidget {
 
   static Color _statusColor(ChecklistRun r) {
     if (r.isMissed || (r.isOpen && r.isLate)) return AppColors.danger;
-    if (r.isSubmitted && !r.isLate) return AppColors.primary;
+    if (r.isSubmitted && !r.isLate) return AppColors.success;
     return AppColors.warning;
   }
 }

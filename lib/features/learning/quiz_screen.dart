@@ -220,7 +220,7 @@ class _ResultView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(result.passed ? Icons.emoji_events_outlined : Icons.replay_rounded,
-                size: 56, color: result.passed ? AppColors.primary : AppColors.danger),
+                size: 56, color: result.passed ? AppColors.success : AppColors.danger),
             const SizedBox(height: 16),
             Text('${result.score.round()}%', style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),

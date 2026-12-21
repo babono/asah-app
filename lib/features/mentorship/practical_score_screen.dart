@@ -227,7 +227,7 @@ class _AiHint extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final (label, color) = switch (line.verdict) {
-      'pass' => (l10n.aiPass, AppColors.primary),
+      'pass' => (l10n.aiPass, AppColors.success),
       'redo' => (l10n.aiRedo, AppColors.danger),
       _ => (l10n.aiUnsure, AppColors.textMuted),
     };

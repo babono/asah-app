@@ -271,7 +271,7 @@ class _QuizCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: last.passed == true ? AppColors.primary : AppColors.danger,
+                color: last.passed == true ? AppColors.success : AppColors.danger,
               ),
             ),
           ],
@@ -345,7 +345,7 @@ class _PracticalCard extends StatelessWidget {
                   ),
                   if (scores[c.id] != null)
                     Pill(scores[c.id]!.result == 'pass' ? l10n.pass : l10n.redo,
-                        tone: scores[c.id]!.result == 'pass' ? Tone.primary : Tone.danger, small: true),
+                        tone: scores[c.id]!.result == 'pass' ? Tone.success : Tone.danger, small: true),
                 ],
               ),
             ),

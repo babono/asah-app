@@ -23,7 +23,7 @@ class AssignmentTile extends StatelessWidget {
         children: [
           IconTile(
             a.isCompleted ? Icons.check_rounded : Icons.menu_book_outlined,
-            tone: a.isCompleted ? Tone.primary : (a.isOverdue ? Tone.danger : Tone.info),
+            tone: a.isCompleted ? Tone.success : (a.isOverdue ? Tone.danger : Tone.info),
             size: 40,
           ),
           const SizedBox(width: 12),
