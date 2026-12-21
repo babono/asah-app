@@ -167,7 +167,7 @@ class _TraineeCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Pill(behind ? l10n.behind : l10n.onTrack, tone: behind ? Tone.danger : Tone.primary),
+              Pill(behind ? l10n.behind : l10n.onTrack, tone: behind ? Tone.danger : Tone.success),
             ],
           ),
           const SizedBox(height: 12),

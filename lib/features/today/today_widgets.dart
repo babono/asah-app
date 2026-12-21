@@ -42,7 +42,7 @@ class TaskCard extends ConsumerWidget {
     if (waiting) {
       pill = Pill(l10n.waitingToSyncShort, tone: Tone.info, icon: Icons.cloud_upload_outlined);
     } else if (run.isSubmitted) {
-      pill = Pill(run.isLate ? l10n.doneLate : l10n.done, tone: run.isLate ? Tone.warning : Tone.primary);
+      pill = Pill(run.isLate ? l10n.doneLate : l10n.done, tone: run.isLate ? Tone.warning : Tone.success);
     } else if (run.isMissed) {
       pill = Pill(l10n.missed, tone: Tone.danger);
     } else if (run.isLate) {
@@ -70,7 +70,7 @@ class TaskCard extends ConsumerWidget {
         onTap: open,
         child: Row(
           children: [
-            IconTile(icon, tone: run.isSubmitted ? Tone.primary : Tone.info),
+            IconTile(icon, tone: run.isSubmitted ? Tone.success : Tone.info),
             const SizedBox(width: 12),
             Expanded(
               child: Column(

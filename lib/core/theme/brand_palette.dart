@@ -70,6 +70,8 @@ class BrandPalette {
     required this.dangerSoft,
     required this.dangerBorder,
     required this.belowTarget,
+    required this.success,
+    required this.successSoft,
     required this.videoBackground,
     required this.photoPlaceholder,
     required this.bodyFont,
@@ -99,6 +101,9 @@ class BrandPalette {
   final Color background, surface, surfaceSunken, navBar, border, divider, track, inputBorder, dashed;
   final Color text, textStrong, textSecondary, textMuted, icon;
   final Color info, infoSoft, warning, warningSoft, danger, dangerDark, dangerSoft, dangerBorder, belowTarget;
+
+  /// Good results only (done, passed, on track, clean): never for buttons.
+  final Color success, successSoft;
   final Color videoBackground, photoPlaceholder;
 
   /// Font family for body text and controls: one bundled in the app
@@ -193,6 +198,8 @@ class BrandPalette {
     dangerSoft: Color(0xFFFDEBE2),
     dangerBorder: Color(0xFFF2C6B2),
     belowTarget: Color(0xFFB93A0A),
+    success: Color(0xFF2A7350),
+    successSoft: Color(0xFFE2F1E8),
     videoBackground: Color(0xFF2B1722),
     photoPlaceholder: Color(0xFFE3DADE),
     bodyFont: 'IBM Plex Sans',
@@ -234,6 +241,8 @@ class BrandPalette {
     dangerSoft: Color(0xFF2A1812),
     dangerBorder: Color(0xFF6B3226),
     belowTarget: Color(0xFFE5674E),
+    success: Color(0xFF86C49A),
+    successSoft: Color(0xFF15241A),
     videoBackground: Color(0xFF0A0907),
     photoPlaceholder: Color(0xFF2A2519),
     bodyFont: 'ZenKakuGothicNew',
@@ -282,6 +291,8 @@ class BrandPalette {
     dangerSoft: Color(0xFFFBEAE5),
     dangerBorder: Color(0xFFE7B9AE),
     belowTarget: Color(0xFFB4321F),
+    success: Color(0xFF2F6B45),
+    successSoft: Color(0xFFE3EEE2),
     videoBackground: Color(0xFF14284B),
     photoPlaceholder: Color(0xFFE2DACB),
     bodyFont: 'NotoSansSC',

@@ -108,7 +108,7 @@ class AuditsScreen extends ConsumerWidget {
                                 child: Row(
                                   children: [
                                     IconTile(Icons.assignment_turned_in_outlined,
-                                        tone: r.isSubmitted ? Tone.primary : Tone.warning, size: 40),
+                                        tone: r.isSubmitted ? Tone.success : Tone.warning, size: 40),
                                     const SizedBox(width: 12),
                                     Expanded(
                                       child: Column(

@@ -29,7 +29,7 @@ String aiVerdictLabel(BuildContext context, AiCheck c) {
 Tone aiVerdictTone(AiCheck c) {
   final v = c.reviewVerdict ?? c.verdict;
   return switch (v) {
-    'clean' => Tone.primary,
+    'clean' => Tone.success,
     'not_clean' => Tone.danger,
     'unsure' => Tone.warning,
     _ => Tone.neutral,
@@ -322,7 +322,7 @@ class _AiCheckDetailScreenState extends ConsumerState<AiCheckDetailScreen> {
                 const SizedBox(height: 10),
               ],
               if (problems.isNotEmpty) _Findings(title: l10n.aiProblems, list: problems, tone: Tone.danger),
-              if (ok.isNotEmpty) _Findings(title: l10n.aiLooksOk, list: ok, tone: Tone.primary),
+              if (ok.isNotEmpty) _Findings(title: l10n.aiLooksOk, list: ok, tone: Tone.success),
               if (unseen.isNotEmpty) _Findings(title: l10n.aiNotVisible, list: unseen, tone: Tone.neutral),
               if (c.findings.isEmpty && c.reasons.isNotEmpty) ...[
                 for (final r in c.reasons) Padding(padding: const EdgeInsets.only(bottom: 4), child: Text('• $r')),

@@ -34,7 +34,7 @@ class CertificatesScreen extends ConsumerWidget {
                   borderColor: c.expired ? AppColors.dangerBorder : AppColors.border,
                   child: Row(
                     children: [
-                      IconTile(Icons.verified_outlined, tone: c.expired ? Tone.danger : Tone.primary, size: 40),
+                      IconTile(Icons.verified_outlined, tone: c.expired ? Tone.danger : Tone.success, size: 40),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(

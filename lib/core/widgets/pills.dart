@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
-enum Tone { primary, warning, danger, info, neutral, accent }
+/// [success] is for good results only (done, passed, on track); actions stay [primary].
+enum Tone { primary, success, warning, danger, info, neutral, accent }
 
 extension ToneColors on Tone {
   Color get fg => switch (this) {
         Tone.primary => AppColors.primary,
+        Tone.success => AppColors.success,
         Tone.warning => AppColors.warning,
         Tone.danger => AppColors.danger,
         Tone.info => AppColors.info,
@@ -16,6 +18,7 @@ extension ToneColors on Tone {
       };
   Color get bg => switch (this) {
         Tone.primary => AppColors.primarySoft,
+        Tone.success => AppColors.successSoft,
         Tone.warning => AppColors.warningSoft,
         Tone.danger => AppColors.dangerSoft,
         Tone.info => AppColors.infoSoft,

@@ -246,7 +246,7 @@ class SignoffsScreen extends ConsumerWidget {
                             ),
                           ),
                           Pill(s.submission.status == 'passed' ? l10n.passed : l10n.redo,
-                              tone: s.submission.status == 'passed' ? Tone.primary : Tone.danger, small: true),
+                              tone: s.submission.status == 'passed' ? Tone.success : Tone.danger, small: true),
                         ],
                       ),
                       const SizedBox(height: 4),
